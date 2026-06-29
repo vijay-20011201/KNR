@@ -1,0 +1,679 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forms &amp; Inputs — Practice Zone — KRN Informatix</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.pz-section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;}
+.pz-section-title{font-size:1rem;font-weight:700;color:var(--text);padding-bottom:.75rem;margin-bottom:1.25rem;border-bottom:2px solid var(--primary-light);display:flex;align-items:center;gap:.5rem;}
+.pz-section-title .pz-badge{font-size:.65rem;background:var(--primary);color:#fff;padding:.1rem .4rem;border-radius:4px;font-weight:600;letter-spacing:.04em;}
+.drag-file-zone{border:2px dashed var(--border-strong);border-radius:10px;padding:2.5rem 1.5rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;}
+.drag-file-zone.over{border-color:var(--primary);background:var(--primary-light);}
+.drag-file-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.color-swatch{width:48px;height:48px;border-radius:8px;border:2px solid var(--border);overflow:hidden;cursor:pointer;}
+.color-swatch input{width:200%;height:200%;margin:-25%;border:none;cursor:pointer;}
+.range-track{display:flex;align-items:center;gap:1rem;}
+.range-track input[type=range]{flex:1;}
+.range-val{min-width:2.5rem;text-align:center;font-weight:700;color:var(--primary);font-size:.9rem;}
+.msg-box{padding:.875rem 1.125rem;border-radius:8px;font-size:.875rem;font-weight:500;margin-bottom:.75rem;display:flex;align-items:flex-start;gap:.625rem;}
+.msg-success{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;}
+.msg-error{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;}
+.msg-warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;}
+.msg-info{background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;}
+.pz-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.pz-nav a{font-size:.8125rem;padding:.35rem .75rem;border-radius:20px;background:var(--bg-alt);color:var(--text-muted);text-decoration:none;border:1px solid var(--border);transition:all .15s;}
+.pz-nav a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.check-group{display:flex;flex-direction:column;gap:.5rem;}
+.check-group .form-check{background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;transition:background .15s;}
+.check-group .form-check:has(input:checked){background:var(--primary-light);border-color:var(--primary);}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="index.html" class="nav-link active" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="../home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="../jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="../my-applications.html" class="dropdown-item" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="../contact.html" class="dropdown-item" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1>Forms &amp; Inputs</h1>
+    <p>Practice with all form elements — fill, validate, submit</p>
+  </div>
+
+  <nav class="pz-nav" data-testid="section-nav">
+    <a href="#text-inputs">Text Inputs</a>
+    <a href="#radio-buttons">Radio Buttons</a>
+    <a href="#checkboxes">Checkboxes</a>
+    <a href="#dropdowns">Dropdowns</a>
+    <a href="#calendar">Calendar / Date</a>
+    <a href="#file-upload">File Upload</a>
+    <a href="#messages">Messages</a>
+    <a href="#full-form">Full Form</a>
+  </nav>
+
+  <!-- ===== TEXT INPUTS ===== -->
+  <div id="text-inputs" class="pz-section" data-testid="section-text-inputs">
+    <div class="pz-section-title"><span class="pz-badge">1</span> Text Inputs — All Types</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label" for="ti-text">Text</label>
+        <input id="ti-text" type="text" class="form-input" placeholder="Enter any text" maxlength="100" data-testid="input-text" name="text_field">
+        <span class="field-hint">maxlength="100" | type="text"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-email">Email</label>
+        <input id="ti-email" type="email" class="form-input" placeholder="user@example.com" data-testid="input-email" name="email_field">
+        <span class="field-hint">type="email"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-password">Password</label>
+        <div class="input-wrap">
+          <input id="ti-password" type="password" class="form-input" placeholder="Min 8 characters" data-testid="input-password" name="password_field">
+          <button type="button" class="input-icon-btn" onclick="var i=document.getElementById('ti-password');i.type=i.type==='password'?'text':'password';" data-testid="toggle-ti-password" aria-label="Toggle password visibility">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span class="field-hint">type="password" with toggle</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-number">Number</label>
+        <input id="ti-number" type="number" class="form-input" placeholder="0" min="0" max="100" step="5" data-testid="input-number" name="number_field">
+        <span class="field-hint">min="0" max="100" step="5"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-tel">Phone (Tel)</label>
+        <input id="ti-tel" type="tel" class="form-input" placeholder="10-digit mobile" maxlength="10" pattern="[0-9]{10}" data-testid="input-tel" name="tel_field">
+        <span class="field-hint">type="tel" | pattern="[0-9]{10}"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-url">URL</label>
+        <input id="ti-url" type="url" class="form-input" placeholder="https://example.com" data-testid="input-url" name="url_field">
+        <span class="field-hint">type="url"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-search">Search</label>
+        <input id="ti-search" type="search" class="form-input" placeholder="Search term..." data-testid="input-search" name="search_field">
+        <span class="field-hint">type="search" — shows native clear ×</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-textarea">Textarea</label>
+        <textarea id="ti-textarea" class="form-textarea" rows="3" placeholder="Multi-line text..." maxlength="500" data-testid="input-textarea" name="textarea_field"></textarea>
+        <span class="field-hint">maxlength="500" | rows="3"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-readonly">Read-only</label>
+        <input id="ti-readonly" type="text" class="form-input" value="This field is read-only" readonly data-testid="input-readonly" name="readonly_field">
+        <span class="field-hint">readonly attribute — not editable</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-disabled">Disabled</label>
+        <input id="ti-disabled" type="text" class="form-input" value="This field is disabled" disabled data-testid="input-disabled" name="disabled_field">
+        <span class="field-hint">disabled attribute — not interactive</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color Picker</label>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="color-swatch"><input id="ti-color" type="color" value="#2563eb" data-testid="input-color" name="color_field" onchange="document.getElementById('color-val').textContent=this.value"></div>
+          <span id="color-val" style="font-family:monospace;font-size:.875rem;color:var(--text-body);">#2563eb</span>
+        </div>
+        <span class="field-hint">type="color"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ti-range">Range Slider</label>
+        <div class="range-track">
+          <input id="ti-range" type="range" min="0" max="100" value="40" data-testid="input-range" name="range_field" oninput="document.getElementById('range-val').textContent=this.value">
+          <span class="range-val" id="range-val">40</span>
+        </div>
+        <span class="field-hint">type="range" | min="0" max="100"</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RADIO BUTTONS ===== -->
+  <div id="radio-buttons" class="pz-section" data-testid="section-radio">
+    <div class="pz-section-title"><span class="pz-badge">2</span> Radio Buttons</div>
+    <div class="grid-2">
+      <!-- Single group -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;" data-testid="radio-group-label-gender">Group 1 — Gender (single select)</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;" data-testid="radio-group-gender">
+          <label class="form-check" data-testid="radio-label-male">
+            <input type="radio" id="r-male" name="gender" value="male" data-testid="radio-male"> Male
+          </label>
+          <label class="form-check" data-testid="radio-label-female">
+            <input type="radio" id="r-female" name="gender" value="female" data-testid="radio-female"> Female
+          </label>
+          <label class="form-check" data-testid="radio-label-other">
+            <input type="radio" id="r-other" name="gender" value="other" data-testid="radio-other"> Other
+          </label>
+          <label class="form-check" data-testid="radio-label-prefer-not">
+            <input type="radio" id="r-prefer-not" name="gender" value="prefer_not" data-testid="radio-prefer-not"> Prefer not to say
+          </label>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8125rem;color:var(--text-muted);">Selected: <span id="gender-val" style="color:var(--primary);font-weight:600;" data-testid="radio-gender-result">None</span></div>
+      </div>
+      <!-- Second group -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;" data-testid="radio-group-label-exp">Group 2 — Experience Level</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;" data-testid="radio-group-experience">
+          <label class="form-check" data-testid="radio-label-fresher">
+            <input type="radio" id="r-fresher" name="experience" value="fresher" data-testid="radio-fresher"> Fresher (0–1 yr)
+          </label>
+          <label class="form-check" data-testid="radio-label-junior">
+            <input type="radio" id="r-junior" name="experience" value="junior" data-testid="radio-junior"> Junior (1–3 yrs)
+          </label>
+          <label class="form-check" data-testid="radio-label-mid">
+            <input type="radio" id="r-mid" name="experience" value="mid" data-testid="radio-mid"> Mid-Level (3–6 yrs)
+          </label>
+          <label class="form-check" data-testid="radio-label-senior">
+            <input type="radio" id="r-senior" name="experience" value="senior" data-testid="radio-senior"> Senior (6+ yrs)
+          </label>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8125rem;color:var(--text-muted);">Selected: <span id="exp-val" style="color:var(--primary);font-weight:600;" data-testid="radio-exp-result">None</span></div>
+      </div>
+      <!-- Third group -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;" data-testid="radio-group-label-shift">Group 3 — Preferred Shift</div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;" data-testid="radio-group-shift">
+          <label class="form-check" data-testid="radio-label-morning"><input type="radio" id="r-morning" name="shift" value="morning" data-testid="radio-morning"> Morning</label>
+          <label class="form-check" data-testid="radio-label-afternoon"><input type="radio" id="r-afternoon" name="shift" value="afternoon" data-testid="radio-afternoon"> Afternoon</label>
+          <label class="form-check" data-testid="radio-label-night"><input type="radio" id="r-night" name="shift" value="night" data-testid="radio-night"> Night</label>
+          <label class="form-check" data-testid="radio-label-flexible"><input type="radio" id="r-flexible" name="shift" value="flexible" data-testid="radio-flexible"> Flexible</label>
+        </div>
+      </div>
+      <!-- Fourth group: disabled options -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;" data-testid="radio-group-label-role">Group 4 — Role Type (some disabled)</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;" data-testid="radio-group-role">
+          <label class="form-check" data-testid="radio-label-permanent"><input type="radio" id="r-perm" name="role_type" value="permanent" data-testid="radio-permanent"> Permanent</label>
+          <label class="form-check" data-testid="radio-label-contract"><input type="radio" id="r-contract" name="role_type" value="contract" data-testid="radio-contract"> Contract</label>
+          <label class="form-check" style="opacity:.5;" data-testid="radio-label-intern"><input type="radio" id="r-intern" name="role_type" value="intern" disabled data-testid="radio-intern-disabled"> Internship (Not Available)</label>
+          <label class="form-check" style="opacity:.5;" data-testid="radio-label-freelance"><input type="radio" id="r-freelance" name="role_type" value="freelance" disabled data-testid="radio-freelance-disabled"> Freelance (Not Available)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKBOXES ===== -->
+  <div id="checkboxes" class="pz-section" data-testid="section-checkboxes">
+    <div class="pz-section-title"><span class="pz-badge">3</span> Checkboxes</div>
+    <div class="grid-2">
+      <!-- Individual checkboxes -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Individual Checkboxes</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;">
+          <label class="form-check" data-testid="check-label-terms">
+            <input type="checkbox" id="cb-terms" data-testid="checkbox-terms" name="terms"> I agree to Terms &amp; Conditions
+          </label>
+          <label class="form-check" data-testid="check-label-newsletter">
+            <input type="checkbox" id="cb-newsletter" data-testid="checkbox-newsletter" name="newsletter"> Subscribe to newsletter
+          </label>
+          <label class="form-check" data-testid="check-label-sms">
+            <input type="checkbox" id="cb-sms" data-testid="checkbox-sms" name="sms" checked> Receive SMS alerts
+          </label>
+          <label class="form-check" style="opacity:.5;" data-testid="check-label-disabled">
+            <input type="checkbox" id="cb-disabled" disabled data-testid="checkbox-disabled" name="disabled_cb"> Disabled checkbox (cannot check)
+          </label>
+        </div>
+      </div>
+      <!-- Grouped checkboxes with Select All -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Skills Group — with Select All</div>
+        <label class="form-check" style="border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-bottom:.5rem;font-weight:600;" data-testid="check-label-select-all">
+          <input type="checkbox" id="cb-all" data-testid="checkbox-select-all" onchange="toggleAll(this)"> Select All Skills
+        </label>
+        <div class="check-group" data-testid="skills-checkbox-group">
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="selenium" data-testid="checkbox-selenium"> Selenium</label>
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="java" data-testid="checkbox-java"> Java</label>
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="python" data-testid="checkbox-python"> Python</label>
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="cypress" data-testid="checkbox-cypress"> Cypress</label>
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="playwright" data-testid="checkbox-playwright"> Playwright</label>
+          <label class="form-check"><input type="checkbox" class="skill-cb" name="skill" value="jmeter" data-testid="checkbox-jmeter"> JMeter</label>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8125rem;color:var(--text-muted);">Selected: <span id="skills-val" style="color:var(--primary);font-weight:600;" data-testid="skills-selection-result">None</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DROPDOWNS ===== -->
+  <div id="dropdowns" class="pz-section" data-testid="section-dropdowns">
+    <div class="pz-section-title"><span class="pz-badge">4</span> Dropdowns &amp; Select</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label" for="dd-single">Single Select</label>
+        <select id="dd-single" class="form-select" data-testid="dropdown-single" name="single_select">
+          <option value="">-- Select State --</option>
+          <option value="TN">Tamil Nadu</option>
+          <option value="KA">Karnataka</option>
+          <option value="MH">Maharashtra</option>
+          <option value="TS">Telangana</option>
+          <option value="AP">Andhra Pradesh</option>
+          <option value="KL">Kerala</option>
+          <option value="DL">Delhi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dd-multiple">Multi Select (Ctrl+Click / Cmd+Click)</label>
+        <select id="dd-multiple" class="form-select" multiple size="5" data-testid="dropdown-multiple" name="multi_select" style="height:auto;">
+          <option value="selenium">Selenium WebDriver</option>
+          <option value="appium">Appium</option>
+          <option value="cypress">Cypress</option>
+          <option value="playwright">Playwright</option>
+          <option value="robot">Robot Framework</option>
+          <option value="testng">TestNG</option>
+          <option value="junit">JUnit</option>
+        </select>
+        <span class="field-hint">Hold Ctrl / Cmd to select multiple</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dd-grouped">Grouped Options (optgroup)</label>
+        <select id="dd-grouped" class="form-select" data-testid="dropdown-grouped" name="grouped_select">
+          <option value="">-- Select Tool --</option>
+          <optgroup label="Automation Tools">
+            <option value="selenium">Selenium</option>
+            <option value="cypress">Cypress</option>
+            <option value="playwright">Playwright</option>
+          </optgroup>
+          <optgroup label="Performance Tools">
+            <option value="jmeter">JMeter</option>
+            <option value="gatling">Gatling</option>
+            <option value="k6">k6</option>
+          </optgroup>
+          <optgroup label="API Tools">
+            <option value="postman">Postman</option>
+            <option value="restassured">Rest Assured</option>
+            <option value="karate">Karate</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dd-disabled">Dropdown with Disabled Options</label>
+        <select id="dd-disabled" class="form-select" data-testid="dropdown-with-disabled" name="disabled_options_select">
+          <option value="">-- Select Plan --</option>
+          <option value="free">Free (Available)</option>
+          <option value="basic">Basic (Available)</option>
+          <option value="pro" disabled>Pro (Coming Soon)</option>
+          <option value="enterprise" disabled>Enterprise (Coming Soon)</option>
+        </select>
+      </div>
+    </div>
+    <!-- Dynamic dependent dropdowns -->
+    <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Dependent Dropdowns (Dynamic)</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="dd-country">Country</label>
+          <select id="dd-country" class="form-select" data-testid="dropdown-country" name="country" onchange="populateCities()">
+            <option value="">-- Select Country --</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dd-city">City (depends on Country)</label>
+          <select id="dd-city" class="form-select" data-testid="dropdown-city" name="city" disabled>
+            <option value="">-- Select Country first --</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CALENDAR / DATE ===== -->
+  <div id="calendar" class="pz-section" data-testid="section-calendar">
+    <div class="pz-section-title"><span class="pz-badge">5</span> Calendar &amp; Date / Time Pickers</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label" for="dt-date">Date</label>
+        <input id="dt-date" type="date" class="form-input" data-testid="input-date" name="date_field">
+        <span class="field-hint">type="date" — calendar picker</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-time">Time</label>
+        <input id="dt-time" type="time" class="form-input" data-testid="input-time" name="time_field">
+        <span class="field-hint">type="time" — HH:MM</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-datetime">Date &amp; Time</label>
+        <input id="dt-datetime" type="datetime-local" class="form-input" data-testid="input-datetime-local" name="datetime_field">
+        <span class="field-hint">type="datetime-local"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-week">Week</label>
+        <input id="dt-week" type="week" class="form-input" data-testid="input-week" name="week_field">
+        <span class="field-hint">type="week"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-month">Month</label>
+        <input id="dt-month" type="month" class="form-input" data-testid="input-month" name="month_field">
+        <span class="field-hint">type="month"</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-date-range-from">Date Range — From</label>
+        <input id="dt-date-range-from" type="date" class="form-input" data-testid="input-date-from" name="date_from" onchange="updateMaxDate()">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dt-date-range-to">Date Range — To</label>
+        <input id="dt-date-range-to" type="date" class="form-input" data-testid="input-date-to" name="date_to">
+        <span class="field-hint">Min date locked to "From" value</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FILE UPLOAD ===== -->
+  <div id="file-upload" class="pz-section" data-testid="section-file-upload">
+    <div class="pz-section-title"><span class="pz-badge">6</span> File Upload</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Standard File Input</div>
+        <div class="form-group">
+          <label class="form-label" for="fu-single">Single File</label>
+          <input id="fu-single" type="file" class="form-input" style="padding:.4rem;" data-testid="file-input-single" name="single_file" accept=".pdf,.doc,.docx">
+          <span class="field-hint">accept=".pdf,.doc,.docx"</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fu-multiple">Multiple Files</label>
+          <input id="fu-multiple" type="file" class="form-input" style="padding:.4rem;" multiple data-testid="file-input-multiple" name="multi_files" accept="image/*">
+          <span class="field-hint">multiple | accept="image/*"</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Drag &amp; Drop Zone</div>
+        <div class="drag-file-zone" id="drop-zone" data-testid="file-drop-zone">
+          <input type="file" id="fu-drop" multiple data-testid="file-drop-input" name="dropped_file" accept=".pdf,.jpg,.png,.docx" onchange="handleDropInput(this)">
+          <svg style="width:40px;height:40px;stroke:var(--text-light);fill:none;stroke-width:1.5;stroke-linecap:round;margin-bottom:.75rem;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-size:.9375rem;font-weight:600;color:var(--text-body);margin-bottom:.375rem;">Drop files here</div>
+          <div style="font-size:.8125rem;color:var(--text-muted);">or click to browse — PDF, DOCX, JPG, PNG (max 5MB each)</div>
+        </div>
+        <div id="drop-files-list" style="margin-top:.75rem;" data-testid="dropped-files-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MESSAGES ===== -->
+  <div id="messages" class="pz-section" data-testid="section-messages">
+    <div class="pz-section-title"><span class="pz-badge">7</span> Error &amp; Success Messages</div>
+
+    <!-- Inline message boxes -->
+    <div style="margin-bottom:1.25rem;">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Inline Messages</div>
+      <div class="msg-box msg-success" data-testid="msg-success-static" role="alert">
+        <svg style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:.1rem;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span><strong>Success!</strong> Your form was submitted successfully.</span>
+      </div>
+      <div class="msg-box msg-error" data-testid="msg-error-static" role="alert">
+        <svg style="width:16px;height:16px;stroke:#dc2626;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:.1rem;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span><strong>Error!</strong> Please correct the highlighted fields and try again.</span>
+      </div>
+      <div class="msg-box msg-warn" data-testid="msg-warning-static" role="alert">
+        <svg style="width:16px;height:16px;stroke:#d97706;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:.1rem;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span><strong>Warning!</strong> Your session will expire in 5 minutes.</span>
+      </div>
+      <div class="msg-box msg-info" data-testid="msg-info-static" role="alert">
+        <svg style="width:16px;height:16px;stroke:#2563eb;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:.1rem;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><strong>Info:</strong> Applications are reviewed within 3–5 business days.</span>
+      </div>
+    </div>
+
+    <!-- Field-level errors -->
+    <div style="margin-bottom:1.25rem;">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Field-Level Validation</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="val-name">Full Name <span class="req">*</span></label>
+          <input id="val-name" type="text" class="form-input" placeholder="Enter your name" data-testid="validate-name" name="validate_name">
+          <span id="val-name-err" class="field-err" data-testid="validate-name-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="val-email">Email <span class="req">*</span></label>
+          <input id="val-email" type="email" class="form-input" placeholder="user@email.com" data-testid="validate-email" name="validate_email">
+          <span id="val-email-err" class="field-err" data-testid="validate-email-error"></span>
+        </div>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.875rem;">
+        <button class="btn btn-danger btn-sm" onclick="triggerErrors()" data-testid="trigger-errors-btn">Trigger Errors</button>
+        <button class="btn btn-success btn-sm" onclick="triggerSuccess()" data-testid="trigger-success-btn">Show Success</button>
+        <button class="btn btn-secondary btn-sm" onclick="clearAll()" data-testid="clear-msgs-btn">Clear All</button>
+      </div>
+      <div id="val-form-msg" class="form-msg" style="margin-top:.875rem;" data-testid="validation-form-message"></div>
+    </div>
+
+    <!-- Toast trigger -->
+    <div>
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Toast Notifications</div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" onclick="showToast('Application submitted!','success')" data-testid="toast-success-btn">Success Toast</button>
+        <button class="btn btn-danger btn-sm" onclick="showToast('Something went wrong.','error')" data-testid="toast-error-btn">Error Toast</button>
+        <button class="btn btn-sm" style="background:#f59e0b;color:#fff;" onclick="showToast('Session expiring soon!','warning')" data-testid="toast-warning-btn">Warning Toast</button>
+        <button class="btn btn-sm" style="background:var(--primary);color:#fff;" onclick="showToast('New job posted!','info')" data-testid="toast-info-btn">Info Toast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FULL FORM ===== -->
+  <div id="full-form" class="pz-section" data-testid="section-full-form">
+    <div class="pz-section-title"><span class="pz-badge">8</span> Full Practice Form — Submit &amp; Validate</div>
+    <form id="practice-form" novalidate data-testid="full-practice-form">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="ff-fname">First Name <span class="req">*</span></label>
+          <input id="ff-fname" type="text" class="form-input" placeholder="First name" maxlength="50" data-testid="ff-first-name" name="ff_fname">
+          <span id="ff-fname-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-lname">Last Name <span class="req">*</span></label>
+          <input id="ff-lname" type="text" class="form-input" placeholder="Last name" maxlength="50" data-testid="ff-last-name" name="ff_lname">
+          <span id="ff-lname-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-email">Email <span class="req">*</span></label>
+          <input id="ff-email" type="email" class="form-input" placeholder="user@example.com" data-testid="ff-email" name="ff_email">
+          <span id="ff-email-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-phone">Phone <span class="req">*</span></label>
+          <input id="ff-phone" type="tel" class="form-input" placeholder="10-digit" maxlength="10" data-testid="ff-phone" name="ff_phone">
+          <span id="ff-phone-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-dob">Date of Birth</label>
+          <input id="ff-dob" type="date" class="form-input" data-testid="ff-dob" name="ff_dob">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender <span class="req">*</span></label>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;padding:.5rem 0;" data-testid="ff-gender-group">
+            <label class="form-check"><input type="radio" name="ff_gender" value="male" data-testid="ff-gender-male"> Male</label>
+            <label class="form-check"><input type="radio" name="ff_gender" value="female" data-testid="ff-gender-female"> Female</label>
+            <label class="form-check"><input type="radio" name="ff_gender" value="other" data-testid="ff-gender-other"> Other</label>
+          </div>
+          <span id="ff-gender-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-state">State <span class="req">*</span></label>
+          <select id="ff-state" class="form-select" data-testid="ff-state" name="ff_state">
+            <option value="">Select State</option>
+            <option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option>
+            <option>Telangana</option><option>Andhra Pradesh</option><option>Kerala</option><option>Delhi</option>
+          </select>
+          <span id="ff-state-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ff-exp">Experience <span class="req">*</span></label>
+          <select id="ff-exp" class="form-select" data-testid="ff-experience" name="ff_exp">
+            <option value="">Select Experience</option>
+            <option>0–1 year (Fresher)</option>
+            <option>1–3 years</option>
+            <option>3–6 years</option>
+            <option>6–10 years</option>
+            <option>10+ years</option>
+          </select>
+          <span id="ff-exp-err" class="field-err"></span>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:.5rem;">
+        <label class="form-label" for="ff-about">About Yourself <span class="req">*</span></label>
+        <textarea id="ff-about" class="form-textarea" rows="3" placeholder="Briefly describe yourself (min 30 characters)..." maxlength="500" data-testid="ff-about" name="ff_about"></textarea>
+        <span id="ff-about-err" class="field-err"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-check">
+          <input type="checkbox" id="ff-agree" data-testid="ff-agree" name="ff_agree">
+          <span>I confirm all information provided is accurate. <span class="req">*</span></span>
+        </label>
+        <span id="ff-agree-err" class="field-err"></span>
+      </div>
+      <div id="ff-form-msg" class="form-msg" data-testid="ff-form-message"></div>
+      <div style="display:flex;gap:.875rem;flex-wrap:wrap;margin-top:1rem;">
+        <button type="submit" class="btn btn-primary" data-testid="ff-submit-btn">Submit Form</button>
+        <button type="reset" class="btn btn-secondary" data-testid="ff-reset-btn">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix — Practice Zone</span>
+    <div class="footer-links"><a href="index.html">Practice Hub</a><a href="table.html">Table</a><a href="interactions.html">Interactions</a><a href="elements.html">Elements</a></div>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+/* ----- Drag & Drop File Zone ----- */
+var dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', function(e){e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave', function(){dz.classList.remove('over');});
+dz.addEventListener('drop', function(e){e.preventDefault();dz.classList.remove('over');renderFiles(e.dataTransfer.files);});
+function handleDropInput(inp){renderFiles(inp.files);}
+function renderFiles(files){
+  var list=document.getElementById('drop-files-list');
+  if(!files.length){list.innerHTML='';return;}
+  list.innerHTML=Array.from(files).map(function(f){
+    var sz=f.size>1024*1024?(f.size/1024/1024).toFixed(2)+' MB':(f.size/1024).toFixed(1)+' KB';
+    var over=f.size>5*1024*1024;
+    return '<div style="display:flex;align-items:center;gap:.625rem;padding:.5rem .75rem;background:'+(over?'#fef2f2':'#f0fdf4')+';border:1px solid '+(over?'#fca5a5':'#6ee7b7')+';border-radius:8px;margin-bottom:.375rem;font-size:.8125rem;" data-testid="uploaded-file">'+
+    '<svg style="width:14px;height:14px;stroke:'+(over?'#dc2626':'#059669')+';fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'+
+    '<span style="flex:1;font-weight:600;color:var(--text);">'+f.name+'</span>'+
+    '<span style="color:'+(over?'#dc2626':'var(--text-muted)')+'">'+(over?'⚠ Exceeds 5MB':sz)+'</span>'+
+    '</div>';
+  }).join('');
+}
+
+/* ----- Radio live display ----- */
+document.querySelectorAll('input[name=gender]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('gender-val').textContent=this.value;});});
+document.querySelectorAll('input[name=experience]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('exp-val').textContent=this.value;});});
+
+/* ----- Select All Checkboxes ----- */
+function toggleAll(master){
+  document.querySelectorAll('.skill-cb').forEach(function(cb){cb.checked=master.checked;});
+  updateSkillsVal();
+}
+document.querySelectorAll('.skill-cb').forEach(function(cb){
+  cb.addEventListener('change',function(){
+    var all=document.querySelectorAll('.skill-cb');
+    var checked=document.querySelectorAll('.skill-cb:checked');
+    document.getElementById('cb-all').checked=(checked.length===all.length);
+    document.getElementById('cb-all').indeterminate=(checked.length>0&&checked.length<all.length);
+    updateSkillsVal();
+  });
+});
+function updateSkillsVal(){
+  var vals=Array.from(document.querySelectorAll('.skill-cb:checked')).map(function(c){return c.value;});
+  document.getElementById('skills-val').textContent=vals.length?vals.join(', '):'None';
+}
+
+/* ----- Dependent Dropdowns ----- */
+var cities={india:['Chennai','Bangalore','Hyderabad','Mumbai','Delhi','Pune','Kochi'],usa:['New York','San Francisco','Austin','Seattle','Chicago'],uk:['London','Manchester','Birmingham','Leeds','Edinburgh']};
+function populateCities(){
+  var country=document.getElementById('dd-country').value;
+  var sel=document.getElementById('dd-city');
+  if(!country){sel.innerHTML='<option value="">-- Select Country first --</option>';sel.disabled=true;return;}
+  sel.disabled=false;
+  sel.innerHTML='<option value="">-- Select City --</option>';
+  (cities[country]||[]).forEach(function(c){var o=document.createElement('option');o.value=c.toLowerCase().replace(' ','-');o.textContent=c;sel.appendChild(o);});
+}
+
+/* ----- Date Range ----- */
+function updateMaxDate(){
+  var from=document.getElementById('dt-date-range-from').value;
+  if(from)document.getElementById('dt-date-range-to').min=from;
+}
+
+/* ----- Message demos ----- */
+function triggerErrors(){
+  var n=document.getElementById('val-name').value.trim();
+  var e=document.getElementById('val-email').value.trim();
+  var ok=true;
+  if(!n){showFieldErr('val-name','Name is required.');ok=false;}else clearFieldErr('val-name');
+  if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){showFieldErr('val-email',!e?'Email is required.':'Invalid email address.');ok=false;}else clearFieldErr('val-email');
+  if(!ok)showMsg('val-form-msg','Please fix the errors above.','error');
+}
+function triggerSuccess(){
+  clearFieldErr('val-name');clearFieldErr('val-email');
+  showMsg('val-form-msg','All fields are valid. Form submitted!','success');
+}
+function clearAll(){
+  clearFieldErr('val-name');clearFieldErr('val-email');hideMsg('val-form-msg');
+}
+
+/* ----- Full form submit ----- */
+document.getElementById('practice-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fn=document.getElementById('ff-fname').value.trim();
+  var ln=document.getElementById('ff-lname').value.trim();
+  var em=document.getElementById('ff-email').value.trim();
+  var ph=document.getElementById('ff-phone').value.trim();
+  var ab=document.getElementById('ff-about').value.trim();
+  var ag=document.getElementById('ff-agree').checked;
+  var gn=document.querySelector('input[name=ff_gender]:checked');
+  var st=document.getElementById('ff-state').value;
+  var ep=document.getElementById('ff-exp').value;
+  var ok=true;
+  [['ff-fname',required(fn,'First name')],['ff-lname',required(ln,'Last name')],['ff-email',validEmail(em)],['ff-phone',validPhone(ph)],['ff-state',required(st,'State')],['ff-exp',required(ep,'Experience')]].forEach(function(c){c[1]?(showFieldErr(c[0],c[1]),ok=false):clearFieldErr(c[0]);});
+  if(!gn){showFieldErr('ff-gender-err','Please select your gender.');ok=false;}else clearFieldErr('ff-gender-err');
+  var abe=!ab?'About is required.':ab.length<30?'Minimum 30 characters.':'';
+  abe?(showFieldErr('ff-about',abe),ok=false):clearFieldErr('ff-about');
+  if(!ag){showFieldErr('ff-agree','You must confirm the information.');ok=false;}else clearFieldErr('ff-agree');
+  if(!ok){showMsg('ff-form-msg','Please fix errors above.','error');return;}
+  var btn=document.querySelector('[data-testid=ff-submit-btn]');
+  btn.classList.add('loading');btn.textContent='';
+  setTimeout(function(){
+    btn.classList.remove('loading');btn.textContent='Submit Form';
+    showMsg('ff-form-msg','Form submitted successfully! All fields validated.','success');
+    showToast('Form submitted!','success');
+  },800);
+});
+</script>
+</body>
+</html>

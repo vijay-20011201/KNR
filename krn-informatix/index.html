@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+  <div class="auth-brand">
+    <div class="auth-brand-icon">KI</div>
+    <div class="auth-brand-text">
+      <span class="auth-brand-name">KRN Informatix</span>
+      <span class="auth-brand-sub">Career Portal — Practice Site</span>
+    </div>
+  </div>
+
+  <h1 class="auth-title">Sign in to your account</h1>
+  <p class="auth-subtitle">Use your practice credentials to log in.</p>
+
+  <div id="login-msg" class="form-msg"></div>
+
+  <form id="login-form" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="username">Username <span class="req">*</span></label>
+      <input id="username" type="text" class="form-input" placeholder="e.g. vijay" autocomplete="username"
+        data-testid="username-input" maxlength="50" aria-required="true">
+      <span id="username-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Password <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input id="password" type="password" class="form-input" placeholder="Enter password" autocomplete="current-password"
+          data-testid="password-input" maxlength="100" aria-required="true">
+        <button type="button" id="pw-eye" class="input-icon-btn" data-testid="toggle-password" aria-label="Show/hide password">
+          <svg id="eye-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <span id="password-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-options">
+      <label class="form-check" data-testid="remember-me-label">
+        <input type="checkbox" id="remember-me" data-testid="remember-me">
+        <span>Remember me</span>
+      </label>
+      <a href="forgot-password.html" class="forgot-link" data-testid="forgot-password-link">Forgot password?</a>
+    </div>
+
+    <button type="submit" id="login-btn" class="btn btn-primary btn-block" data-testid="login-btn">
+      Sign In
+    </button>
+  </form>
+
+  <p class="auth-footer-text">
+    New here? <a href="register.html" data-testid="register-link">Create an account</a>
+  </p>
+  <p class="auth-footer-note">KRN Informatix &copy; 2025 — Demo Practice Portal</p>
+</div>
+
+<div id="toast-stack" class="toast-stack"></div>
+
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script>
+(function () {
+    if (isLoggedIn()) { window.location.href = 'home.html'; return; }
+
+    var saved = localStorage.getItem('krn_saved_user');
+    if (saved) { document.getElementById('username').value = saved; document.getElementById('remember-me').checked = true; }
+
+    document.getElementById('pw-eye').addEventListener('click', function () {
+        var pw = document.getElementById('password');
+        var isText = pw.type === 'text';
+        pw.type = isText ? 'password' : 'text';
+        document.getElementById('eye-svg').innerHTML = isText
+            ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+            : '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var u = document.getElementById('username').value;
+        var p = document.getElementById('password').value;
+        var ok = true;
+
+        var ue = required(u, 'Username');
+        ue ? showFieldErr('username', ue) : clearFieldErr('username');
+        if (ue) ok = false;
+
+        var pe = required(p, 'Password');
+        pe ? showFieldErr('password', pe) : clearFieldErr('password');
+        if (pe) ok = false;
+
+        if (!ok) return;
+
+        var btn = document.getElementById('login-btn');
+        btn.classList.add('loading');
+        btn.textContent = '';
+        hideMsg('login-msg');
+
+        setTimeout(function () {
+            var res = loginUser(u, p);
+            btn.classList.remove('loading');
+            btn.textContent = 'Sign In';
+            if (res.ok) {
+                setSession(res.username);
+                if (document.getElementById('remember-me').checked) localStorage.setItem('krn_saved_user', res.username);
+                else localStorage.removeItem('krn_saved_user');
+                window.location.href = 'home.html';
+            } else {
+                showMsg('login-msg', res.msg, 'error');
+                showFieldErr('username', ' ');
+                showFieldErr('password', ' ');
+            }
+        }, 700);
+    });
+
+    ['username', 'password'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+            clearFieldErr(id); hideMsg('login-msg');
+        });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="practice/index.html" class="nav-link" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger has-active" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="my-applications.html" class="dropdown-item active" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="contact.html" class="dropdown-item" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1>My Applications</h1>
+    <p>Track all your job applications in one place</p>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="grid-4" style="margin-bottom:1.75rem;" data-testid="app-summary">
+    <div class="card"><div class="card-body" style="text-align:center;">
+      <div style="font-size:1.75rem;font-weight:800;color:var(--primary);">3</div>
+      <div style="font-size:.8125rem;color:var(--text-muted);margin-top:.2rem;">Total Applied</div>
+    </div></div>
+    <div class="card"><div class="card-body" style="text-align:center;">
+      <div style="font-size:1.75rem;font-weight:800;color:var(--warning);">1</div>
+      <div style="font-size:.8125rem;color:var(--text-muted);margin-top:.2rem;">Under Review</div>
+    </div></div>
+    <div class="card"><div class="card-body" style="text-align:center;">
+      <div style="font-size:1.75rem;font-weight:800;color:var(--success);">1</div>
+      <div style="font-size:.8125rem;color:var(--text-muted);margin-top:.2rem;">Shortlisted</div>
+    </div></div>
+    <div class="card"><div class="card-body" style="text-align:center;">
+      <div style="font-size:1.75rem;font-weight:800;color:var(--danger);">1</div>
+      <div style="font-size:.8125rem;color:var(--text-muted);margin-top:.2rem;">Rejected</div>
+    </div></div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap" data-testid="applications-table">
+    <div class="table-toolbar">
+      <div class="table-search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="app-search" type="text" class="table-search" placeholder="Search applications..." data-testid="app-search-input">
+      </div>
+      <select id="app-status-filter" class="table-filter" data-testid="status-filter-select">
+        <option value="">All Status</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Shortlisted">Shortlisted</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Hired">Hired</option>
+        <option value="Withdrawn">Withdrawn</option>
+      </select>
+      <span class="ms-auto text-sm text-muted" id="app-count" data-testid="app-count">3 applications</span>
+    </div>
+    <table class="data-table" data-testid="app-data-table">
+      <thead>
+        <tr>
+          <th data-testid="col-ref">Ref #</th>
+          <th data-testid="col-position">Position</th>
+          <th data-testid="col-location">Location</th>
+          <th data-testid="col-type">Type</th>
+          <th data-testid="col-date">Applied On</th>
+          <th data-testid="col-status">Status</th>
+          <th data-testid="col-action">Action</th>
+        </tr>
+      </thead>
+      <tbody id="app-tbody" data-testid="app-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix. Practice Portal.</span>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+var statusColors = { 'Under Review': 'badge-yellow', 'Shortlisted': 'badge-blue', 'Rejected': 'badge-red', 'Hired': 'badge-green', 'Withdrawn': 'badge-gray' };
+
+function renderTable(list) {
+    var tbody = document.getElementById('app-tbody');
+    document.getElementById('app-count').textContent = list.length + ' application' + (list.length !== 1 ? 's' : '');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state" style="padding:2rem;"><div class="empty-state-icon">📋</div><h3>No applications found</h3></div></td></tr>'; return; }
+    tbody.innerHTML = list.map(function(a, i) {
+        return '<tr data-testid="app-row-' + i + '">' +
+            '<td><span style="font-family:monospace;font-size:.8125rem;font-weight:700;color:var(--primary);" data-testid="app-ref-' + i + '">' + esc(a.ref) + '</span></td>' +
+            '<td><span style="font-weight:600;color:var(--text);" data-testid="app-title-' + i + '">' + esc(a.jobTitle) + '</span></td>' +
+            '<td data-testid="app-loc-' + i + '">' + esc(a.location) + '</td>' +
+            '<td><span class="badge ' + (a.type === 'Full-time' ? 'badge-blue' : 'badge-purple') + '" data-testid="app-type-' + i + '">' + esc(a.type) + '</span></td>' +
+            '<td style="font-size:.8125rem;color:var(--text-muted);" data-testid="app-date-' + i + '">' + esc(a.appliedDate) + '</td>' +
+            '<td><span class="badge ' + (statusColors[a.status] || 'badge-gray') + '" data-testid="app-status-' + i + '">' + esc(a.status) + '</span></td>' +
+            '<td><button class="btn btn-ghost btn-sm" onclick="showDetail(' + i + ')" data-testid="view-btn-' + i + '">View</button></td>' +
+            '</tr>';
+    }).join('');
+}
+
+var apps = KRN.myApplications;
+renderTable(apps);
+
+function filterApps() {
+    var q = document.getElementById('app-search').value.toLowerCase();
+    var s = document.getElementById('app-status-filter').value;
+    var list = apps.filter(function(a) {
+        if (q && a.jobTitle.toLowerCase().indexOf(q) === -1 && a.ref.toLowerCase().indexOf(q) === -1) return false;
+        if (s && a.status !== s) return false;
+        return true;
+    });
+    renderTable(list);
+}
+
+document.getElementById('app-search').addEventListener('input', filterApps);
+document.getElementById('app-status-filter').addEventListener('change', filterApps);
+
+function showDetail(i) {
+    var a = apps[i];
+    showToast('Application ' + a.ref + ' — Status: ' + a.status, 'info', 3000);
+}
+</script>
+</body>
+</html>

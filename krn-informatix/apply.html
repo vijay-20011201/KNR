@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container-sm">
+  <!-- Header -->
+  <div style="margin-bottom:1.5rem;">
+    <a id="back-link" href="jobs.html" class="btn btn-ghost btn-sm" data-testid="back-btn">&larr; Back to Job</a>
+    <h1 style="font-size:1.25rem;font-weight:800;color:var(--text);margin-top:.75rem;margin-bottom:.25rem;" id="apply-job-title" data-testid="apply-job-title">Apply for Position</h1>
+    <p style="font-size:.875rem;color:var(--text-muted);" id="apply-job-meta">KRN Informatix</p>
+  </div>
+
+  <!-- Step bar -->
+  <div class="step-bar" id="step-bar" data-testid="step-bar">
+    <div class="step-item active" id="si-1" data-testid="step-1-indicator">
+      <div class="step-circle">1</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="si-2" data-testid="step-2-indicator">
+      <div class="step-circle">2</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="si-3" data-testid="step-3-indicator">
+      <div class="step-circle">3</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="si-4" data-testid="step-4-indicator">
+      <div class="step-circle">4</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:-.5rem;margin-bottom:1.5rem;font-size:.75rem;font-weight:600;color:var(--text-muted);">
+    <span id="lbl-1" style="color:var(--primary);">Personal Info</span>
+    <span id="lbl-2">Education</span>
+    <span id="lbl-3">Documents</span>
+    <span id="lbl-4">Review</span>
+  </div>
+
+  <!-- STEP 1: Personal Information -->
+  <div id="step-1" class="step-panel active" data-testid="step-1-panel">
+    <div class="card">
+      <div class="card-header"><h2>Personal Information</h2><p>Tell us about yourself</p></div>
+      <div class="card-body">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s1-fname">First Name <span class="req">*</span></label>
+            <input id="s1-fname" type="text" class="form-input" placeholder="First name" maxlength="50" data-testid="first-name">
+            <span id="s1-fname-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s1-lname">Last Name <span class="req">*</span></label>
+            <input id="s1-lname" type="text" class="form-input" placeholder="Last name" maxlength="50" data-testid="last-name">
+            <span id="s1-lname-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s1-email">Email <span class="req">*</span></label>
+            <input id="s1-email" type="email" class="form-input" placeholder="you@email.com" maxlength="100" data-testid="email">
+            <span id="s1-email-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s1-phone">Phone <span class="req">*</span></label>
+            <input id="s1-phone" type="tel" class="form-input" placeholder="10-digit number" maxlength="10" inputmode="numeric" data-testid="phone">
+            <span id="s1-phone-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s1-dob">Date of Birth <span class="req">*</span></label>
+            <input id="s1-dob" type="date" class="form-input" data-testid="dob">
+            <span id="s1-dob-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender <span class="req">*</span></label>
+            <div class="radio-group" data-testid="gender-group">
+              <label class="form-check"><input type="radio" name="gender" value="Male" data-testid="gender-male"> <span>Male</span></label>
+              <label class="form-check"><input type="radio" name="gender" value="Female" data-testid="gender-female"> <span>Female</span></label>
+              <label class="form-check"><input type="radio" name="gender" value="Other" data-testid="gender-other"> <span>Other</span></label>
+            </div>
+            <span id="gender-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s1-address">Address <span class="req">*</span></label>
+          <textarea id="s1-address" class="form-textarea" rows="2" placeholder="Street address" maxlength="200" data-testid="address"></textarea>
+          <span id="s1-address-err" class="field-err"></span>
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="s1-city">City <span class="req">*</span></label>
+            <input id="s1-city" type="text" class="form-input" placeholder="City" maxlength="50" data-testid="city">
+            <span id="s1-city-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s1-state">State <span class="req">*</span></label>
+            <select id="s1-state" class="form-select" data-testid="state">
+              <option value="">Select state</option>
+              <option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option><option>Telangana</option><option>Andhra Pradesh</option><option>Delhi</option><option>Kerala</option><option>Gujarat</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Punjab</option>
+            </select>
+            <span id="s1-state-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s1-pin">PIN Code <span class="req">*</span></label>
+            <input id="s1-pin" type="text" class="form-input" placeholder="6-digit PIN" maxlength="6" inputmode="numeric" data-testid="pincode">
+            <span id="s1-pin-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="step-actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="goStep(2)" data-testid="next-step-1-btn">Next: Education →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Education & Experience -->
+  <div id="step-2" class="step-panel" data-testid="step-2-panel">
+    <div class="card">
+      <div class="card-header"><h2>Education &amp; Experience</h2><p>Your background and skills</p></div>
+      <div class="card-body">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s2-qual">Highest Qualification <span class="req">*</span></label>
+            <select id="s2-qual" class="form-select" data-testid="qualification">
+              <option value="">Select qualification</option>
+              <option>10th / SSLC</option><option>12th / HSC</option><option>Diploma</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>PhD</option>
+            </select>
+            <span id="s2-qual-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s2-field">Field of Study <span class="req">*</span></label>
+            <input id="s2-field" type="text" class="form-input" placeholder="e.g. Computer Science" maxlength="80" data-testid="field-of-study">
+            <span id="s2-field-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s2-uni">University / Institution <span class="req">*</span></label>
+            <input id="s2-uni" type="text" class="form-input" placeholder="College or university name" maxlength="100" data-testid="university">
+            <span id="s2-uni-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s2-year">Year of Passing <span class="req">*</span></label>
+            <select id="s2-year" class="form-select" data-testid="year-of-passing">
+              <option value="">Select year</option>
+              <option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>Before 2015</option>
+            </select>
+            <span id="s2-year-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s2-exp">Total Experience <span class="req">*</span></label>
+            <select id="s2-exp" class="form-select" data-testid="experience">
+              <option value="">Select experience</option>
+              <option>Fresher (0–6 months)</option><option>0–1 Year</option><option>1–2 Years</option><option>2–4 Years</option><option>4–6 Years</option><option>6–10 Years</option><option>10+ Years</option>
+            </select>
+            <span id="s2-exp-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s2-notice">Notice Period</label>
+            <select id="s2-notice" class="form-select" data-testid="notice-period">
+              <option value="">Select notice period</option>
+              <option>Immediate Joiner</option><option>15 Days</option><option>1 Month</option><option>2 Months</option><option>3 Months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="s2-curr-co">Current Company <span class="opt">(optional)</span></label>
+            <input id="s2-curr-co" type="text" class="form-input" placeholder="Current employer" maxlength="80" data-testid="current-company">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s2-salary">Expected Salary (₹ LPA) <span class="req">*</span></label>
+            <input id="s2-salary" type="number" class="form-input" placeholder="e.g. 8" min="1" max="100" data-testid="expected-salary">
+            <span id="s2-salary-err" class="field-err"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Key Skills <span class="req">*</span> (select at least 1)</label>
+          <div class="check-group" id="skills-group" data-testid="skills-group">
+            <label class="form-check"><input type="checkbox" name="skill" value="Selenium" data-testid="skill-selenium"> <span>Selenium</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Playwright" data-testid="skill-playwright"> <span>Playwright</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Cypress" data-testid="skill-cypress"> <span>Cypress</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Appium" data-testid="skill-appium"> <span>Appium</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Postman" data-testid="skill-postman"> <span>Postman</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="JMeter" data-testid="skill-jmeter"> <span>JMeter</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Java" data-testid="skill-java"> <span>Java</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Python" data-testid="skill-python"> <span>Python</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="JavaScript" data-testid="skill-js"> <span>JavaScript</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="JIRA" data-testid="skill-jira"> <span>JIRA</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="SQL" data-testid="skill-sql"> <span>SQL</span></label>
+            <label class="form-check"><input type="checkbox" name="skill" value="Git" data-testid="skill-git"> <span>Git</span></label>
+          </div>
+          <span id="skills-err" class="field-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s2-about">About Yourself</label>
+          <textarea id="s2-about" class="form-textarea" rows="3" placeholder="Briefly describe your experience, achievements, and why you're a good fit..." maxlength="500" data-testid="about-yourself"></textarea>
+          <span class="field-hint">Max 500 characters.</span>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="goStep(1)" data-testid="prev-step-2-btn">← Back</button>
+          <button class="btn btn-primary" onclick="goStep(3)" data-testid="next-step-2-btn">Next: Documents →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Documents -->
+  <div id="step-3" class="step-panel" data-testid="step-3-panel">
+    <div class="card">
+      <div class="card-header"><h2>Documents &amp; Links</h2><p>Upload your resume and additional info</p></div>
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label">Resume / CV <span class="req">*</span></label>
+          <div class="file-zone" id="resume-zone" data-testid="resume-upload-zone">
+            <input type="file" id="resume-file" accept=".pdf,.doc,.docx" data-testid="resume-file-input">
+            <div class="file-zone-icon">📄</div>
+            <div class="file-zone-text"><span>Click to upload</span> or drag and drop</div>
+            <div class="file-zone-sub">PDF, DOC, DOCX (max 5 MB)</div>
+            <div class="file-name-display" id="resume-name"></div>
+          </div>
+          <span id="resume-err" class="field-err"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cover-letter">Cover Letter <span class="req">*</span></label>
+          <textarea id="cover-letter" class="form-textarea" rows="5" placeholder="Dear Hiring Manager,&#10;&#10;I am excited to apply for this position..." maxlength="1500" data-testid="cover-letter"></textarea>
+          <span id="cover-letter-err" class="field-err"></span>
+          <span class="field-hint">Min 50 characters. Max 1500.</span>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="linkedin">LinkedIn Profile <span class="opt">(optional)</span></label>
+            <input id="linkedin" type="url" class="form-input" placeholder="https://linkedin.com/in/..." maxlength="200" data-testid="linkedin-url">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="portfolio">Portfolio / GitHub <span class="opt">(optional)</span></label>
+            <input id="portfolio" type="url" class="form-input" placeholder="https://github.com/..." maxlength="200" data-testid="portfolio-url">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How did you hear about us?</label>
+          <select id="hear-about" class="form-select" data-testid="hear-about-select">
+            <option value="">Select an option</option>
+            <option>Company Website</option><option>LinkedIn</option><option>Naukri.com</option><option>Employee Referral</option><option>Job Fair</option><option>Other</option>
+          </select>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="goStep(2)" data-testid="prev-step-3-btn">← Back</button>
+          <button class="btn btn-primary" onclick="goStep(4)" data-testid="next-step-3-btn">Review Application →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: Review & Submit -->
+  <div id="step-4" class="step-panel" data-testid="step-4-panel">
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div class="card-header"><h2>Review Your Application</h2><p>Please verify all details before submitting</p></div>
+      <div class="card-body">
+        <div id="review-content" data-testid="review-content"></div>
+        <hr class="divider">
+        <div class="form-group">
+          <label class="form-check" data-testid="declaration-label">
+            <input type="checkbox" id="declaration" data-testid="declaration-checkbox">
+            <span>I declare that all the information provided is true and accurate to the best of my knowledge.</span>
+          </label>
+          <span id="declaration-err" class="field-err"></span>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="goStep(3)" data-testid="prev-step-4-btn">← Edit</button>
+          <button class="btn btn-success btn-lg" onclick="submitApp()" id="submit-btn" data-testid="submit-application-btn">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><polyline points="20 6 9 17 4 12"/></svg>
+            Submit Application
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix. Practice Portal.</span>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+var jobId = qParam('id') || 1;
+var job = KRN.getJob(jobId);
+if (job) {
+    document.getElementById('apply-job-title').textContent = 'Apply for: ' + job.title;
+    document.getElementById('apply-job-meta').textContent = 'KRN Informatix • ' + job.location + ' • ' + job.type;
+    document.getElementById('back-link').href = 'job-detail.html?id=' + job.id;
+}
+
+var currentStep = 1;
+var stepLabels = [null, 'lbl-1', 'lbl-2', 'lbl-3', 'lbl-4'];
+
+function goStep(n) {
+    if (n > currentStep && !validateStep(currentStep)) return;
+    currentStep = n;
+    [1,2,3,4].forEach(function(i){
+        document.getElementById('step-'+i).classList.toggle('active', i===n);
+        var si = document.getElementById('si-'+i);
+        si.classList.remove('active','done');
+        if (i < n) si.classList.add('done');
+        else if (i === n) si.classList.add('active');
+        var lbl = document.getElementById('lbl-'+i);
+        lbl.style.color = i === n ? 'var(--primary)' : i < n ? 'var(--success)' : 'var(--text-muted)';
+    });
+    if (n === 4) buildReview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateStep(n) {
+    var ok = true;
+    if (n === 1) {
+        var checks = [['s1-fname', required(v('s1-fname'), 'First name')], ['s1-lname', required(v('s1-lname'), 'Last name')], ['s1-email', validEmail(v('s1-email'))], ['s1-phone', validPhone(v('s1-phone'))], ['s1-dob', required(v('s1-dob'), 'Date of birth')], ['s1-address', required(v('s1-address'), 'Address')], ['s1-city', required(v('s1-city'), 'City')], ['s1-state', required(v('s1-state'), 'State')], ['s1-pin', !v('s1-pin') ? 'PIN code is required.' : !/^\d{6}$/.test(v('s1-pin')) ? 'Enter a valid 6-digit PIN.' : '']];
+        checks.forEach(function(c){ c[1] ? (showFieldErr(c[0],c[1]), ok=false) : clearFieldErr(c[0]); });
+        var gChecked = document.querySelector('input[name="gender"]:checked');
+        var gErr = document.getElementById('gender-err');
+        if (!gChecked) { gErr.textContent='Please select gender.'; gErr.classList.add('show'); ok=false; } else { gErr.textContent=''; gErr.classList.remove('show'); }
+    } else if (n === 2) {
+        var checks2 = [['s2-qual', required(v('s2-qual'), 'Qualification')], ['s2-field', required(v('s2-field'), 'Field of study')], ['s2-uni', required(v('s2-uni'), 'University')], ['s2-year', required(v('s2-year'), 'Year of passing')], ['s2-exp', required(v('s2-exp'), 'Experience')], ['s2-salary', !v('s2-salary') ? 'Expected salary is required.' : '']];
+        checks2.forEach(function(c){ c[1] ? (showFieldErr(c[0],c[1]), ok=false) : clearFieldErr(c[0]); });
+        var sChecked = document.querySelectorAll('input[name="skill"]:checked').length;
+        var sErr = document.getElementById('skills-err');
+        if (!sChecked) { sErr.textContent='Select at least one skill.'; sErr.classList.add('show'); ok=false; } else { sErr.textContent=''; sErr.classList.remove('show'); }
+    } else if (n === 3) {
+        var rFile = document.getElementById('resume-file').files[0];
+        var rErr = document.getElementById('resume-err');
+        if (!rFile) { rErr.textContent='Please upload your resume.'; rErr.classList.add('show'); ok=false; } else { rErr.textContent=''; rErr.classList.remove('show'); }
+        var cl = v('cover-letter');
+        if (!cl || cl.trim().length < 50) { showFieldErr('cover-letter', 'Cover letter must be at least 50 characters.'); ok=false; } else clearFieldErr('cover-letter');
+    }
+    if (!ok) showToast('Please fix the errors before continuing.', 'error');
+    return ok;
+}
+
+function v(id) { return document.getElementById(id).value; }
+
+function buildReview() {
+    var gender = document.querySelector('input[name="gender"]:checked');
+    var skills = Array.from(document.querySelectorAll('input[name="skill"]:checked')).map(function(c){return c.value;});
+    var rFile = document.getElementById('resume-file').files[0];
+    document.getElementById('review-content').innerHTML =
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" data-testid="review-grid">' +
+        rItem('Full Name', v('s1-fname') + ' ' + v('s1-lname'), 'review-name') +
+        rItem('Email', v('s1-email'), 'review-email') +
+        rItem('Phone', v('s1-phone'), 'review-phone') +
+        rItem('Date of Birth', v('s1-dob'), 'review-dob') +
+        rItem('Gender', gender ? gender.value : '—', 'review-gender') +
+        rItem('City / State', v('s1-city') + ', ' + v('s1-state'), 'review-location') +
+        rItem('Qualification', v('s2-qual'), 'review-qual') +
+        rItem('Field of Study', v('s2-field'), 'review-field') +
+        rItem('University', v('s2-uni'), 'review-uni') +
+        rItem('Experience', v('s2-exp'), 'review-exp') +
+        rItem('Expected Salary', v('s2-salary') ? '₹' + v('s2-salary') + ' LPA' : '—', 'review-salary') +
+        rItem('Notice Period', v('s2-notice') || '—', 'review-notice') +
+        '</div>' +
+        '<div style="margin-top:1rem;padding:.875rem;background:#f8fafc;border-radius:8px;border:1px solid var(--border);">' +
+        '<div style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.5rem;">Skills</div>' +
+        '<div class="job-skills">' + skills.map(function(s){return '<span class="skill-tag">'+esc(s)+'</span>';}).join('') + '</div></div>' +
+        '<div style="margin-top:.75rem;padding:.875rem;background:#f8fafc;border-radius:8px;border:1px solid var(--border);">' +
+        '<div style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.5rem;">Resume</div>' +
+        '<div style="font-size:.875rem;color:var(--text);">' + esc(rFile ? rFile.name : '—') + '</div></div>';
+}
+
+function rItem(label, val, tid) {
+    return '<div style="padding:.75rem;background:#f8fafc;border-radius:8px;border:1px solid var(--border);" data-testid="' + tid + '">' +
+        '<div style="font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.2rem;">' + esc(label) + '</div>' +
+        '<div style="font-size:.875rem;font-weight:600;color:var(--text);">' + esc(val || '—') + '</div></div>';
+}
+
+document.getElementById('resume-file').addEventListener('change', function () {
+    var f = this.files[0];
+    if (f) {
+        if (f.size > 5 * 1024 * 1024) { showToast('File too large. Max 5 MB.', 'error'); this.value = ''; return; }
+        document.getElementById('resume-name').textContent = '✓ ' + f.name;
+        document.getElementById('resume-err').classList.remove('show');
+    }
+});
+
+function submitApp() {
+    var dec = document.getElementById('declaration').checked;
+    var decErr = document.getElementById('declaration-err');
+    if (!dec) { decErr.textContent='Please accept the declaration.'; decErr.classList.add('show'); return; }
+    decErr.classList.remove('show');
+
+    var btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+    btn.textContent = '';
+
+    var ref = generateRef();
+    sessionStorage.setItem('krn_app_ref', ref);
+    sessionStorage.setItem('krn_app_job', job ? job.title : 'Position');
+    sessionStorage.setItem('krn_app_loc', job ? job.location : '');
+    sessionStorage.setItem('krn_app_name', v('s1-fname') + ' ' + v('s1-lname'));
+
+    setTimeout(function () {
+        window.location.href = 'success.html';
+    }, 1200);
+}
+</script>
+</body>
+</html>

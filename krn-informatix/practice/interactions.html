@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Interactions — Practice Zone — KRN Informatix</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.pz-section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;}
+.pz-section-title{font-size:1rem;font-weight:700;color:var(--text);padding-bottom:.75rem;margin-bottom:1.25rem;border-bottom:2px solid var(--primary-light);display:flex;align-items:center;gap:.5rem;}
+.pz-badge{font-size:.65rem;background:var(--primary);color:#fff;padding:.1rem .4rem;border-radius:4px;font-weight:600;}
+.pz-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.pz-nav a{font-size:.8125rem;padding:.35rem .75rem;border-radius:20px;background:var(--bg-alt);color:var(--text-muted);text-decoration:none;border:1px solid var(--border);transition:all .15s;}
+.pz-nav a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+/* Hover effects */
+.hover-box{padding:1rem 1.25rem;border-radius:10px;border:2px solid var(--border);text-align:center;cursor:default;transition:all .3s;font-size:.875rem;font-weight:600;}
+.hover-box:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:scale(1.05);}
+.hover-reveal-wrap{position:relative;display:inline-block;}
+.hover-reveal{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:.5rem .875rem;border-radius:6px;font-size:.8125rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;}
+.hover-reveal::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e293b;}
+.hover-reveal-wrap:hover .hover-reveal{opacity:1;}
+/* Context menu */
+#ctx-menu{position:fixed;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:160px;z-index:900;display:none;overflow:hidden;}
+.ctx-item{padding:.625rem 1rem;font-size:.875rem;color:var(--text-body);cursor:pointer;display:flex;align-items:center;gap:.625rem;transition:background .15s;}
+.ctx-item:hover{background:var(--bg-alt);}
+.ctx-item.danger{color:var(--danger);}
+.ctx-sep{height:1px;background:var(--border);margin:.25rem 0;}
+/* Drag and drop */
+.drag-list{display:flex;flex-direction:column;gap:.5rem;min-height:200px;}
+.drag-item{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:#fff;border:1px solid var(--border);border-radius:8px;cursor:grab;transition:box-shadow .2s,opacity .2s;user-select:none;}
+.drag-item:active{cursor:grabbing;}
+.drag-item.dragging{opacity:.4;box-shadow:none;}
+.drag-item.drag-over{border-color:var(--primary);background:var(--primary-light);}
+.drag-handle{color:var(--text-light);flex-shrink:0;}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:14px;padding:2rem;max-width:480px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.25);transform:scale(.95);transition:transform .2s;}
+.modal-overlay.open .modal-box{transform:scale(1);}
+/* Alert demo box */
+.alert-demo{padding:.875rem 1.25rem;border-radius:8px;border:1px solid;margin-bottom:.75rem;font-size:.875rem;display:flex;align-items:center;gap:.75rem;}
+/* Click counter */
+.click-box{padding:2rem;border-radius:12px;background:var(--primary-light);border:2px dashed var(--primary);text-align:center;cursor:pointer;transition:background .1s;}
+.click-box:active{background:#bfdbfe;}
+/* Link styles */
+.link-demo{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border-radius:8px;font-size:.875rem;font-weight:600;text-decoration:none;border:1px solid;transition:all .15s;}
+.link-same{color:var(--primary);border-color:var(--primary);background:var(--primary-light);}
+.link-same:hover{background:var(--primary);color:#fff;}
+.link-new{color:#059669;border-color:#059669;background:#ecfdf5;}
+.link-new:hover{background:#059669;color:#fff;}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="index.html" class="nav-link active" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="../home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="../jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="../my-applications.html" class="dropdown-item" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="../contact.html" class="dropdown-item" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Banner -->
+<div id="top-banner" data-testid="announcement-banner" style="background:linear-gradient(90deg,#059669,#0891b2);color:#fff;padding:.625rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.875rem;">
+  <span>New positions added! <a href="../jobs.html" style="color:#fff;font-weight:700;text-decoration:underline;" data-testid="banner-link">Browse open roles →</a></span>
+  <button onclick="document.getElementById('top-banner').style.display='none'" data-testid="banner-dismiss-btn" style="background:none;border:none;color:rgba(255,255,255,0.8);cursor:pointer;font-size:1.25rem;line-height:1;">&times;</button>
+</div>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1>User Interactions</h1>
+    <p>Click, double-click, hover, right-click, drag &amp; drop, alerts, popups, links, banners, file download</p>
+  </div>
+
+  <nav class="pz-nav" data-testid="section-nav">
+    <a href="#click-section">Click / DblClick</a>
+    <a href="#hover-section">Hover</a>
+    <a href="#right-click-section">Right Click</a>
+    <a href="#drag-section">Drag &amp; Drop</a>
+    <a href="#alerts-section">Alerts</a>
+    <a href="#popup-section">Popup / Modal</a>
+    <a href="#links-section">Links</a>
+    <a href="#download-section">File Download</a>
+  </nav>
+
+  <!-- ===== CLICK ===== -->
+  <div id="click-section" class="pz-section" data-testid="section-click">
+    <div class="pz-section-title"><span class="pz-badge">1</span> Click &amp; Double Click</div>
+    <div class="grid-2">
+      <!-- Click counter -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Click Counter</div>
+        <div class="click-box" id="click-target" data-testid="click-target" onclick="incrementClick()">
+          <div style="font-size:2.5rem;font-weight:800;color:var(--primary);" id="click-count" data-testid="click-count-display">0</div>
+          <div style="font-size:.875rem;color:var(--text-muted);margin-top:.25rem;">Click me!</div>
+        </div>
+        <div style="display:flex;gap:.625rem;margin-top:.875rem;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="resetClick()" data-testid="reset-click-btn">Reset</button>
+          <span style="font-size:.8125rem;color:var(--text-muted);align-self:center;">Last click: <span id="last-click-time" data-testid="last-click-time">—</span></span>
+        </div>
+      </div>
+      <!-- Double click -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Double Click</div>
+        <div style="padding:1.5rem;border-radius:10px;border:2px dashed #e2e8f0;text-align:center;cursor:pointer;transition:all .3s;font-size:.875rem;" id="dblclick-target" data-testid="dblclick-target" ondblclick="handleDblClick()" style="background:#fff;">
+          <div id="dblclick-icon" style="font-size:2rem;margin-bottom:.5rem;">👆</div>
+          <div style="font-weight:600;color:var(--text);">Double-click me</div>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-top:.25rem;" id="dblclick-status" data-testid="dblclick-status">Waiting for double-click...</div>
+        </div>
+        <div style="margin-top:.875rem;">
+          <div style="font-size:.8125rem;color:var(--text-muted);">Double-click count: <strong id="dblclick-count" data-testid="dblclick-count">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOVER ===== -->
+  <div id="hover-section" class="pz-section" data-testid="section-hover">
+    <div class="pz-section-title"><span class="pz-badge">2</span> Hover Effects</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+      <div class="hover-box" data-testid="hover-color-box" style="flex:1;min-width:160px;">Hover — Color Change</div>
+      <div class="hover-box" style="flex:1;min-width:160px;background:#f0fdf4;border-color:#059669;" onmouseover="this.style.background='#059669';this.style.color='#fff';" onmouseout="this.style.background='#f0fdf4';this.style.color='var(--text)';" data-testid="hover-green-box">Hover — Green Reveal</div>
+      <div style="flex:1;min-width:160px;padding:1rem;border-radius:10px;border:2px solid var(--border);text-align:center;font-size:.875rem;font-weight:600;cursor:default;transition:transform .3s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 12px 24px rgba(0,0,0,.15)';" onmouseout="this.style.transform='';this.style.boxShadow='';" data-testid="hover-lift-box">Hover — Lift Effect</div>
+    </div>
+    <!-- Tooltip demos -->
+    <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Tooltip on Hover</div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;">
+      <div class="hover-reveal-wrap" data-testid="tooltip-wrap-1">
+        <button class="btn btn-primary btn-sm" data-testid="tooltip-btn-1">Hover for Tip</button>
+        <div class="hover-reveal" data-testid="tooltip-1">Submit the form to apply!</div>
+      </div>
+      <div class="hover-reveal-wrap" data-testid="tooltip-wrap-2">
+        <span style="cursor:help;border-bottom:1px dashed var(--primary);color:var(--primary);font-size:.875rem;" data-testid="tooltip-text-2">What is data-testid?</span>
+        <div class="hover-reveal" data-testid="tooltip-2" style="max-width:220px;white-space:normal;text-align:center;">A custom HTML attribute used by automation frameworks to locate elements reliably.</div>
+      </div>
+      <div class="hover-reveal-wrap" data-testid="tooltip-wrap-3">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;cursor:help;" data-testid="tooltip-icon">
+          <svg style="width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:2;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="hover-reveal" data-testid="tooltip-3">KRN Informatix — Practice Portal</div>
+      </div>
+    </div>
+    <!-- Hover reveal content -->
+    <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Hover to Reveal Hidden Content</div>
+      <div style="position:relative;padding:1.25rem;border-radius:10px;border:2px solid var(--border);cursor:default;overflow:hidden;" data-testid="hover-reveal-card" onmouseover="document.getElementById('hidden-content').style.opacity='1'" onmouseout="document.getElementById('hidden-content').style.opacity='0'">
+        <div style="font-weight:600;color:var(--text);">QA Engineer Position</div>
+        <div style="font-size:.875rem;color:var(--text-muted);">Chennai | Full-time | 3–5 yrs</div>
+        <div id="hidden-content" style="position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;opacity:0;transition:opacity .3s;" data-testid="hover-hidden-content">
+          Click to Apply! →
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT CLICK ===== -->
+  <div id="right-click-section" class="pz-section" data-testid="section-right-click">
+    <div class="pz-section-title"><span class="pz-badge">3</span> Right Click — Context Menu</div>
+    <div style="padding:2rem;border-radius:10px;border:2px dashed var(--border);text-align:center;font-size:.875rem;color:var(--text-muted);" id="ctx-target" data-testid="right-click-target" oncontextmenu="showContextMenu(event)">
+      <svg style="width:32px;height:32px;stroke:var(--text-light);fill:none;stroke-width:1.5;stroke-linecap:round;margin-bottom:.5rem;" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+      <div style="font-weight:600;color:var(--text);">Right-click anywhere in this box</div>
+      <div style="font-size:.8125rem;margin-top:.25rem;">A custom context menu will appear</div>
+    </div>
+    <div style="margin-top:.75rem;font-size:.8125rem;color:var(--text-muted);">Last action: <span id="ctx-last-action" data-testid="ctx-last-action">None</span></div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="ctx-menu" data-testid="context-menu" role="menu">
+    <div class="ctx-item" onclick="ctxAction('Copy')" data-testid="ctx-copy" role="menuitem">
+      <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy
+    </div>
+    <div class="ctx-item" onclick="ctxAction('View Details')" data-testid="ctx-view" role="menuitem">
+      <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View Details
+    </div>
+    <div class="ctx-item" onclick="ctxAction('Share')" data-testid="ctx-share" role="menuitem">
+      <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share
+    </div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item danger" onclick="ctxAction('Delete')" data-testid="ctx-delete" role="menuitem">
+      <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg> Delete
+    </div>
+  </div>
+
+  <!-- ===== DRAG AND DROP ===== -->
+  <div id="drag-section" class="pz-section" data-testid="section-drag-drop">
+    <div class="pz-section-title"><span class="pz-badge">4</span> Drag &amp; Drop — Reorder List</div>
+    <div style="font-size:.875rem;color:var(--text-muted);margin-bottom:.875rem;">Drag items to reorder the QA priority list</div>
+    <div class="drag-list" id="drag-list" data-testid="drag-list">
+      <div class="drag-item" draggable="true" data-testid="drag-item-1" data-index="0"><span class="drag-handle">⠿</span><span style="width:28px;height:28px;background:var(--primary-light);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--primary);">1</span><span>Write Test Cases</span></div>
+      <div class="drag-item" draggable="true" data-testid="drag-item-2" data-index="1"><span class="drag-handle">⠿</span><span style="width:28px;height:28px;background:#ecfdf5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#059669;">2</span><span>Setup Test Environment</span></div>
+      <div class="drag-item" draggable="true" data-testid="drag-item-3" data-index="2"><span class="drag-handle">⠿</span><span style="width:28px;height:28px;background:#fff7ed;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#ea580c;">3</span><span>Execute Smoke Tests</span></div>
+      <div class="drag-item" draggable="true" data-testid="drag-item-4" data-index="3"><span class="drag-handle">⠿</span><span style="width:28px;height:28px;background:#f5f3ff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#7c3aed;">4</span><span>Run Regression Suite</span></div>
+      <div class="drag-item" draggable="true" data-testid="drag-item-5" data-index="4"><span class="drag-handle">⠿</span><span style="width:28px;height:28px;background:#fef2f2;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#dc2626;">5</span><span>Generate Test Report</span></div>
+    </div>
+    <div style="margin-top:.75rem;font-size:.8125rem;color:var(--text-muted);" data-testid="drag-status">Drag items above to reorder</div>
+  </div>
+
+  <!-- ===== ALERTS ===== -->
+  <div id="alerts-section" class="pz-section" data-testid="section-alerts">
+    <div class="pz-section-title"><span class="pz-badge">5</span> JS Alerts, Confirm, Prompt</div>
+    <div style="display:flex;gap:.875rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+      <button class="btn btn-sm" style="background:#f59e0b;color:#fff;" onclick="triggerAlert()" data-testid="js-alert-btn">JS Alert</button>
+      <button class="btn btn-sm" style="background:#2563eb;color:#fff;" onclick="triggerConfirm()" data-testid="js-confirm-btn">JS Confirm</button>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;" onclick="triggerPrompt()" data-testid="js-prompt-btn">JS Prompt</button>
+    </div>
+    <div id="alert-result" style="font-size:.8125rem;color:var(--text-muted);" data-testid="alert-result">Alert result will appear here</div>
+  </div>
+
+  <!-- ===== POPUP / MODAL ===== -->
+  <div id="popup-section" class="pz-section" data-testid="section-popup">
+    <div class="pz-section-title"><span class="pz-badge">6</span> Custom Popup / Modal</div>
+    <div style="display:flex;gap:.875rem;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="openModal('info')" data-testid="open-modal-info-btn">Info Modal</button>
+      <button class="btn btn-success btn-sm" onclick="openModal('success')" data-testid="open-modal-success-btn">Success Modal</button>
+      <button class="btn btn-danger btn-sm" onclick="openModal('confirm')" data-testid="open-modal-confirm-btn">Confirm Modal</button>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;" onclick="openModal('form')" data-testid="open-modal-form-btn">Form Modal</button>
+    </div>
+  </div>
+
+  <!-- ===== LINKS ===== -->
+  <div id="links-section" class="pz-section" data-testid="section-links">
+    <div class="pz-section-title"><span class="pz-badge">7</span> Links</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+      <a href="../jobs.html" class="link-demo link-same" data-testid="link-same-tab">
+        <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in Same Tab (Jobs Page)
+      </a>
+      <a href="../jobs.html" target="_blank" rel="noopener noreferrer" class="link-demo link-new" data-testid="link-new-tab">
+        <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in New Tab (Jobs Page)
+      </a>
+      <a href="forms.html" class="link-demo" style="color:var(--text-body);border-color:var(--border);background:var(--bg-alt);" data-testid="link-forms-page">Go to Forms Page</a>
+      <a href="table.html" class="link-demo" style="color:var(--text-body);border-color:var(--border);background:var(--bg-alt);" data-testid="link-table-page">Go to Table Page</a>
+    </div>
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.625rem;">Dead Link (404) — for error handling practice</div>
+      <a href="non-existent-page.html" class="link-demo" style="color:var(--danger);border-color:var(--danger);background:#fef2f2;" data-testid="link-dead">Dead Link (404)</a>
+    </div>
+  </div>
+
+  <!-- ===== FILE DOWNLOAD ===== -->
+  <div id="download-section" class="pz-section" data-testid="section-file-download">
+    <div class="pz-section-title"><span class="pz-badge">8</span> File Download</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Generated Files</div>
+        <div style="display:flex;flex-direction:column;gap:.625rem;">
+          <button class="btn btn-secondary btn-sm" onclick="downloadTXT()" data-testid="download-txt-btn">
+            <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Download TXT Report
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="downloadJSON()" data-testid="download-json-btn">
+            <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Download JSON Data
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="downloadCSVFile()" data-testid="download-csv-btn">
+            <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            Download CSV File
+          </button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Download Status</div>
+        <div id="download-log" style="font-size:.8125rem;color:var(--text-muted);line-height:2;" data-testid="download-log">No downloads yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Modal -->
+<div class="modal-overlay" id="modal-overlay" data-testid="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box" data-testid="modal-box" role="dialog" aria-modal="true">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix — Practice Zone</span>
+    <div class="footer-links"><a href="index.html">Practice Hub</a><a href="forms.html">Forms</a><a href="table.html">Table</a><a href="elements.html">Elements</a></div>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+/* ----- Click Counter ----- */
+var clicks=0;
+function incrementClick(){
+  clicks++;
+  document.getElementById('click-count').textContent=clicks;
+  document.getElementById('last-click-time').textContent=new Date().toLocaleTimeString();
+}
+function resetClick(){clicks=0;document.getElementById('click-count').textContent=0;document.getElementById('last-click-time').textContent='—';}
+
+/* ----- Double Click ----- */
+var dblClicks=0;
+function handleDblClick(){
+  dblClicks++;
+  var target=document.getElementById('dblclick-target');
+  var status=document.getElementById('dblclick-status');
+  target.style.borderColor='var(--primary)';
+  target.style.background='var(--primary-light)';
+  document.getElementById('dblclick-icon').textContent='✅';
+  status.textContent='Double-clicked! (×'+dblClicks+')';
+  document.getElementById('dblclick-count').textContent=dblClicks;
+  setTimeout(function(){target.style.borderColor='';target.style.background='';document.getElementById('dblclick-icon').textContent='👆';},800);
+}
+
+/* ----- Context Menu ----- */
+var ctxMenu=document.getElementById('ctx-menu');
+function showContextMenu(e){
+  e.preventDefault();
+  ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-180)+'px';
+  ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-200)+'px';
+  ctxMenu.style.display='block';
+}
+function ctxAction(action){
+  ctxMenu.style.display='none';
+  document.getElementById('ctx-last-action').textContent=action+' ('+new Date().toLocaleTimeString()+')';
+  showToast('Context action: '+action,'info',2000);
+}
+document.addEventListener('click',function(){ctxMenu.style.display='none';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ctxMenu.style.display='none';});
+
+/* ----- Drag and Drop ----- */
+var dragSrc=null;
+var list=document.getElementById('drag-list');
+list.querySelectorAll('.drag-item').forEach(function(item){
+  item.addEventListener('dragstart',function(e){dragSrc=this;this.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+  item.addEventListener('dragend',function(){this.classList.remove('dragging');list.querySelectorAll('.drag-item').forEach(function(i){i.classList.remove('drag-over');});});
+  item.addEventListener('dragover',function(e){e.preventDefault();e.dataTransfer.dropEffect='move';if(this!==dragSrc){list.querySelectorAll('.drag-item').forEach(function(i){i.classList.remove('drag-over');});this.classList.add('drag-over');}});
+  item.addEventListener('drop',function(e){
+    e.preventDefault();
+    if(this!==dragSrc){
+      var items=Array.from(list.querySelectorAll('.drag-item'));
+      var srcIdx=items.indexOf(dragSrc);
+      var tgtIdx=items.indexOf(this);
+      if(srcIdx<tgtIdx)list.insertBefore(dragSrc,this.nextSibling);
+      else list.insertBefore(dragSrc,this);
+      document.querySelector('[data-testid=drag-status]').textContent='Reordered! ('+new Date().toLocaleTimeString()+')';
+    }
+    this.classList.remove('drag-over');
+  });
+});
+
+/* ----- JS Dialogs ----- */
+function triggerAlert(){window.alert('KRN Informatix: Your session is active!');document.getElementById('alert-result').textContent='Alert accepted at '+new Date().toLocaleTimeString();}
+function triggerConfirm(){var r=window.confirm('Delete this application?\n\nThis action cannot be undone.');document.getElementById('alert-result').textContent='Confirm result: '+(r?'OK (Accepted)':'Cancel (Rejected)')+' at '+new Date().toLocaleTimeString();}
+function triggerPrompt(){var r=window.prompt('Enter your application reference number:','APP-2025-');document.getElementById('alert-result').textContent=r!==null?'Prompt input: "'+r+'"':'Prompt cancelled';}
+
+/* ----- Modal ----- */
+var modalContents={
+  info:'<div style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.875rem;"><div style="width:48px;height:48px;background:#eff6ff;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg style="width:24px;height:24px;stroke:#2563eb;fill:none;stroke-width:2;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><h3 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.2rem;" data-testid="modal-title">Information</h3><p style="font-size:.875rem;color:var(--text-muted);">Practice Modal</p></div></div><p style="font-size:.875rem;color:var(--text-body);line-height:1.7;margin-bottom:1.5rem;" data-testid="modal-body">Applications are reviewed within 3–5 business days. You will be notified via email at each stage of the process.</p><div style="display:flex;justify-content:flex-end;gap:.75rem;"><button class="btn btn-primary btn-sm" onclick="closeModal()" data-testid="modal-ok-btn">OK</button></div>',
+  success:'<div style="text-align:center;padding:1rem 0;"><div style="width:56px;height:56px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;"><svg style="width:28px;height:28px;stroke:#059669;fill:none;stroke-width:2.5;" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3 style="font-size:1.125rem;font-weight:700;color:var(--text);margin-bottom:.5rem;" data-testid="modal-title">Application Submitted!</h3><p style="font-size:.875rem;color:var(--text-muted);margin-bottom:1.5rem;" data-testid="modal-body">Your application for QA Engineer has been submitted successfully. Reference: APP-2025-00123</p><button class="btn btn-success" onclick="closeModal()" data-testid="modal-close-btn">Done</button></div>',
+  confirm:'<h3 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.875rem;" data-testid="modal-title">Confirm Action</h3><p style="font-size:.875rem;color:var(--text-body);line-height:1.7;margin-bottom:1.5rem;" data-testid="modal-body">Are you sure you want to withdraw your application for <strong>QA Engineer</strong>? This action cannot be undone.</p><div style="display:flex;justify-content:flex-end;gap:.75rem;"><button class="btn btn-secondary btn-sm" onclick="closeModal()" data-testid="modal-cancel-btn">Cancel</button><button class="btn btn-danger btn-sm" onclick="closeModal();showToast(\'Application withdrawn\',\'success\')" data-testid="modal-confirm-btn">Yes, Withdraw</button></div>',
+  form:'<h3 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1.125rem;" data-testid="modal-title">Quick Apply</h3><div class="form-group"><label class="form-label" for="m-name">Your Name</label><input id="m-name" type="text" class="form-input" placeholder="Full name" data-testid="modal-name-input"></div><div class="form-group"><label class="form-label" for="m-email">Email</label><input id="m-email" type="email" class="form-input" placeholder="your@email.com" data-testid="modal-email-input"></div><div style="display:flex;justify-content:flex-end;gap:.75rem;margin-top:1rem;"><button class="btn btn-secondary btn-sm" onclick="closeModal()" data-testid="modal-form-cancel">Cancel</button><button class="btn btn-primary btn-sm" onclick="submitModalForm()" data-testid="modal-form-submit">Submit</button></div>'
+};
+function openModal(type){document.getElementById('modal-content').innerHTML=modalContents[type];document.getElementById('modal-overlay').classList.add('open');}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+function submitModalForm(){var n=document.getElementById('m-name').value.trim();var e=document.getElementById('m-email').value.trim();if(!n||!e){showToast('Please fill all fields','error');return;}closeModal();showToast('Quick apply submitted!','success');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+/* ----- Downloads ----- */
+function logDownload(name){var log=document.getElementById('download-log');log.innerHTML=(log.innerHTML==='No downloads yet.'?'':log.innerHTML)+'<br>'+name+' downloaded at '+new Date().toLocaleTimeString();}
+function downloadTXT(){
+  var txt='KRN Informatix — Test Report\nGenerated: '+new Date().toLocaleString()+'\n\n'+
+    'Test Suite: Practice Portal\nTotal: 10 | Passed: 8 | Failed: 2 | Skipped: 0\n\n'+
+    'TC001 - Login with valid credentials ... PASSED\nTC002 - Login with invalid password ... PASSED\n'+
+    'TC003 - Submit application form ... PASSED\nTC004 - Search jobs by keyword ... FAILED\n'+
+    'TC005 - Filter by location ... PASSED\nTC006 - Forgot password flow ... PASSED\n'+
+    'TC007 - Profile update ... PASSED\nTC008 - Logout and session clear ... PASSED\n'+
+    'TC009 - File upload validation ... FAILED\nTC010 - Download CSV ... PASSED';
+  var b=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='krn-test-report.txt';a.click();URL.revokeObjectURL(a.href);
+  logDownload('krn-test-report.txt');showToast('TXT downloaded','success');
+}
+function downloadJSON(){
+  var data={portal:'KRN Informatix',generated:new Date().toISOString(),results:[{id:'TC001',name:'Login valid',status:'PASSED'},{id:'TC002',name:'Job search',status:'PASSED'},{id:'TC003',name:'Apply form',status:'FAILED',error:'Element not found'}]};
+  var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='krn-test-data.json';a.click();URL.revokeObjectURL(a.href);
+  logDownload('krn-test-data.json');showToast('JSON downloaded','success');
+}
+function downloadCSVFile(){
+  var csv='ID,Name,Department,Status,Date\n1001,Vijay Kumar,QA Automation,Completed,2025-07-01\n1002,Priya Nair,Manual Testing,In Progress,2025-07-05\n1003,Ravi Shankar,Performance,Pending,2025-07-10';
+  var b=new Blob([csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='krn-sample.csv';a.click();URL.revokeObjectURL(a.href);
+  logDownload('krn-sample.csv');showToast('CSV downloaded','success');
+}
+</script>
+</body>
+</html>

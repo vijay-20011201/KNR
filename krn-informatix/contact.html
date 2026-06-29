@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="practice/index.html" class="nav-link" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger has-active" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="my-applications.html" class="dropdown-item" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="contact.html" class="dropdown-item active" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container-md">
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>Have a question? We'd love to hear from you.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:1.75rem;align-items:start;">
+
+    <!-- Contact Info -->
+    <div>
+      <div class="card" style="margin-bottom:1rem;" data-testid="contact-info-card">
+        <div class="card-body">
+          <div style="font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:1.125rem;">Get in Touch</div>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:flex;align-items:flex-start;gap:.75rem;" data-testid="contact-address">
+              <div style="width:36px;height:36px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg style="width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div><div style="font-size:.8125rem;font-weight:600;color:var(--text);margin-bottom:.2rem;">Head Office</div><div style="font-size:.8125rem;color:var(--text-muted);">KRN Informatix, No.42 Tech Park, Sholinganallur, Chennai – 600119</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;" data-testid="contact-email">
+              <div style="width:36px;height:36px;background:#ecfdf5;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div><div style="font-size:.8125rem;font-weight:600;color:var(--text);margin-bottom:.2rem;">Email</div><div style="font-size:.8125rem;color:var(--text-muted);">careers@krninformatix.com</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;" data-testid="contact-phone">
+              <div style="width:36px;height:36px;background:#fff7ed;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg style="width:16px;height:16px;stroke:#ea580c;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div><div style="font-size:.8125rem;font-weight:600;color:var(--text);margin-bottom:.2rem;">Phone</div><div style="font-size:.8125rem;color:var(--text-muted);">+91 44 2890 1234</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;" data-testid="contact-hours">
+              <div style="width:36px;height:36px;background:#f5f3ff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg style="width:16px;height:16px;stroke:#7c3aed;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div><div style="font-size:.8125rem;font-weight:600;color:var(--text);margin-bottom:.2rem;">Working Hours</div><div style="font-size:.8125rem;color:var(--text-muted);">Mon – Fri: 9:00 AM – 6:00 PM IST</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card" data-testid="faq-section">
+        <div class="card-header"><h2>FAQ</h2></div>
+        <div class="card-body" style="padding:0.75rem;">
+          <div class="faq-item" data-testid="faq-1">
+            <div class="faq-question" onclick="toggleFaq(this)" data-testid="faq-question-1">
+              How long does the hiring process take?
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer" data-testid="faq-answer-1">Our typical hiring process takes 2–4 weeks from application to offer, depending on the role and number of interview rounds.</div>
+          </div>
+          <div class="faq-item" data-testid="faq-2">
+            <div class="faq-question" onclick="toggleFaq(this)" data-testid="faq-question-2">
+              Can I apply for multiple positions?
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer" data-testid="faq-answer-2">Yes, you can apply for multiple positions. We recommend tailoring your application for each role.</div>
+          </div>
+          <div class="faq-item" data-testid="faq-3">
+            <div class="faq-question" onclick="toggleFaq(this)" data-testid="faq-question-3">
+              Do you offer remote work options?
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer" data-testid="faq-answer-3">Yes, some roles offer hybrid or fully remote options. Check the job listing for specific work arrangement details.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="card" data-testid="contact-form-card">
+      <div class="card-header"><h2>Send a Message</h2><p>We'll respond within 1–2 business days</p></div>
+      <div class="card-body">
+        <div id="contact-msg" class="form-msg"></div>
+        <form id="contact-form" novalidate>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="c-name">Full Name <span class="req">*</span></label>
+              <input id="c-name" type="text" class="form-input" placeholder="Your full name" maxlength="80" data-testid="contact-name">
+              <span id="c-name-err" class="field-err"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email <span class="req">*</span></label>
+              <input id="c-email" type="email" class="form-input" placeholder="your@email.com" maxlength="100" data-testid="contact-email">
+              <span id="c-email-err" class="field-err"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="c-phone" type="tel" class="form-input" placeholder="10-digit number" maxlength="10" data-testid="contact-phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-subject">Subject <span class="req">*</span></label>
+            <select id="c-subject" class="form-select" data-testid="contact-subject">
+              <option value="">Select a topic</option>
+              <option>Application Status Inquiry</option>
+              <option>Interview Scheduling</option>
+              <option>Job Role Clarification</option>
+              <option>Salary &amp; Benefits</option>
+              <option>Technical Issue</option>
+              <option>Other</option>
+            </select>
+            <span id="c-subject-err" class="field-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-ref">Application Reference <span class="opt">(optional)</span></label>
+            <input id="c-ref" type="text" class="form-input" placeholder="e.g. APP-2025-12345" maxlength="20" data-testid="contact-ref">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-message">Message <span class="req">*</span></label>
+            <textarea id="c-message" class="form-textarea" rows="5" placeholder="Describe your query in detail..." maxlength="1000" data-testid="contact-message"></textarea>
+            <span id="c-message-err" class="field-err"></span>
+            <span class="field-hint">Min 20 characters.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" id="c-consent" data-testid="contact-consent">
+              <span>I agree to be contacted by KRN Informatix regarding this inquiry.</span>
+            </label>
+            <span id="c-consent-err" class="field-err"></span>
+          </div>
+          <button type="submit" id="contact-btn" class="btn btn-primary btn-block" data-testid="contact-submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix. Practice Portal.</span>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+function toggleFaq(btn) {
+    btn.parentElement.classList.toggle('open');
+}
+
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nm = document.getElementById('c-name').value.trim();
+    var em = document.getElementById('c-email').value.trim();
+    var sb = document.getElementById('c-subject').value;
+    var mg = document.getElementById('c-message').value.trim();
+    var co = document.getElementById('c-consent').checked;
+    var ok = true;
+
+    var checks = [['c-name', required(nm,'Name')], ['c-email', validEmail(em)], ['c-subject', required(sb,'Subject')], ['c-message', !mg ? 'Message is required.' : mg.length < 20 ? 'Message must be at least 20 characters.' : '']];
+    checks.forEach(function(c){ c[1]?(showFieldErr(c[0],c[1]),ok=false):clearFieldErr(c[0]); });
+
+    var ce = document.getElementById('c-consent-err');
+    if (!co) { ce.textContent='Please agree to be contacted.'; ce.classList.add('show'); ok=false; } else { ce.textContent=''; ce.classList.remove('show'); }
+
+    if (!ok) return;
+
+    var btn = document.getElementById('contact-btn');
+    btn.classList.add('loading');
+    btn.textContent = '';
+
+    setTimeout(function() {
+        btn.classList.remove('loading');
+        btn.textContent = 'Send Message';
+        document.getElementById('contact-form').reset();
+        showMsg('contact-msg', 'Message sent! We\'ll respond within 1–2 business days.', 'success');
+        showToast('Message sent successfully!', 'success');
+    }, 900);
+});
+
+document.querySelectorAll('#contact-form .form-input, #contact-form .form-select, #contact-form .form-textarea').forEach(function(el){
+    el.addEventListener('input', function(){ clearFieldErr(el.id); hideMsg('contact-msg'); });
+});
+</script>
+</body>
+</html>

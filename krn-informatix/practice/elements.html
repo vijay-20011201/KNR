@@ -1,0 +1,603 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced DOM Elements — Practice Zone — KRN Informatix</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.pz-section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;}
+.pz-section-title{font-size:1rem;font-weight:700;color:var(--text);padding-bottom:.75rem;margin-bottom:1.25rem;border-bottom:2px solid var(--primary-light);display:flex;align-items:center;gap:.5rem;}
+.pz-badge{font-size:.65rem;background:var(--primary);color:#fff;padding:.1rem .4rem;border-radius:4px;font-weight:600;}
+.pz-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.pz-nav a{font-size:.8125rem;padding:.35rem .75rem;border-radius:20px;background:var(--bg-alt);color:var(--text-muted);text-decoration:none;border:1px solid var(--border);transition:all .15s;}
+.pz-nav a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* Shadow DOM display */
+.shadow-demo-host{border:2px dashed #7c3aed;border-radius:10px;padding:1.25rem;min-height:80px;position:relative;}
+.shadow-dom-label{position:absolute;top:-11px;left:12px;background:#fff;padding:0 .375rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7c3aed;}
+
+/* Pseudo-elements */
+.pseudo-section .pseudo-card{padding:1.25rem;border-radius:10px;border:1px solid var(--border);position:relative;overflow:visible;}
+
+/* Before/After demos */
+.pseudo-before-demo{position:relative;padding-left:1.25rem;font-size:.9rem;color:var(--text-body);}
+.pseudo-before-demo::before{content:'▶';position:absolute;left:0;top:0;color:var(--primary);font-size:.75rem;line-height:1.6;}
+
+.pseudo-after-badge{position:relative;display:inline-block;}
+.pseudo-after-badge::after{content:'NEW';position:absolute;top:-8px;right:-28px;background:#dc2626;color:#fff;font-size:.55rem;font-weight:700;padding:.1rem .3rem;border-radius:3px;letter-spacing:.05em;}
+
+.pseudo-quote-block{position:relative;padding:1rem 1.25rem 1rem 2.5rem;background:var(--primary-light);border-radius:8px;font-style:italic;color:var(--text-body);}
+.pseudo-quote-block::before{content:'"';position:absolute;left:.5rem;top:-.25rem;font-size:3rem;color:var(--primary);opacity:.5;font-family:Georgia,serif;line-height:1;}
+
+.pseudo-underline-anim{display:inline-block;position:relative;color:var(--primary);text-decoration:none;font-weight:600;cursor:pointer;}
+.pseudo-underline-anim::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--primary);transition:width .3s;}
+.pseudo-underline-anim:hover::after{width:100%;}
+
+.pseudo-counter-list{counter-reset:pz-counter;list-style:none;padding:0;}
+.pseudo-counter-list li{counter-increment:pz-counter;padding:.5rem .75rem .5rem 2.5rem;position:relative;border-bottom:1px solid var(--border);font-size:.875rem;}
+.pseudo-counter-list li:last-child{border-bottom:none;}
+.pseudo-counter-list li::before{content:counter(pz-counter);position:absolute;left:.5rem;top:50%;transform:translateY(-50%);width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:20px;}
+
+.required-field{position:relative;display:inline-block;}
+.required-field::after{content:'*';color:#dc2626;margin-left:.2rem;font-weight:700;}
+
+.tooltip-pseudo{position:relative;cursor:help;border-bottom:1px dashed var(--primary);color:var(--primary);}
+.tooltip-pseudo::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:.4rem .75rem;border-radius:6px;font-size:.75rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;}
+.tooltip-pseudo::after{content:'';position:absolute;top:calc(-100% - 3px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e293b;opacity:0;transition:opacity .2s;}
+.tooltip-pseudo:hover::before,.tooltip-pseudo:hover::after{opacity:1;}
+
+/* Attribute inspector */
+.attr-inspector{background:#1e293b;border-radius:10px;padding:1.25rem;font-family:'Courier New',monospace;font-size:.8125rem;color:#e2e8f0;line-height:1.8;overflow-x:auto;}
+.attr-tag{color:#7dd3fc;}
+.attr-name{color:#a5f3fc;}
+.attr-value{color:#86efac;}
+.attr-bracket{color:#94a3b8;}
+.attr-badge{display:inline-block;padding:.1rem .375rem;border-radius:4px;font-size:.7rem;font-weight:700;margin-left:.5rem;vertical-align:middle;}
+.attr-static{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;}
+.attr-dynamic{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+
+/* iframe */
+.iframe-wrap{border:2px solid var(--border);border-radius:10px;overflow:hidden;}
+.iframe-wrap iframe{display:block;width:100%;border:none;}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="index.html" class="nav-link active" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="../home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="../jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="../my-applications.html" class="dropdown-item" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="../contact.html" class="dropdown-item" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1>Advanced DOM Elements</h1>
+    <p>iFrame, Shadow DOM, Pseudo-elements (::before / ::after), DOM attributes</p>
+  </div>
+
+  <nav class="pz-nav" data-testid="section-nav">
+    <a href="#iframe-section">iFrame</a>
+    <a href="#shadow-section">Shadow DOM</a>
+    <a href="#pseudo-section">::before / ::after</a>
+    <a href="#attrs-section">DOM Attributes</a>
+  </nav>
+
+  <!-- ===== IFRAME ===== -->
+  <div id="iframe-section" class="pz-section" data-testid="section-iframe">
+    <div class="pz-section-title"><span class="pz-badge">1</span> iFrame — Embedded Page</div>
+    <div style="font-size:.875rem;color:var(--text-muted);margin-bottom:.875rem;">
+      The box below is an iFrame loading <code>iframe-content.html</code>. To interact with elements inside it, your automation must first switch frame context.
+    </div>
+    <div class="iframe-wrap" data-testid="iframe-container">
+      <iframe
+        id="practice-iframe"
+        src="iframe-content.html"
+        title="KRN Practice iFrame"
+        width="100%"
+        height="520"
+        data-testid="practice-iframe"
+        name="practice-iframe"
+        aria-label="Practice embedded content"
+      ></iframe>
+    </div>
+    <div style="margin-top:1rem;display:flex;align-items:center;gap:.875rem;flex-wrap:wrap;">
+      <button class="btn btn-secondary btn-sm" onclick="reloadIframe()" data-testid="reload-iframe-btn">Reload iFrame</button>
+      <span style="font-size:.8125rem;color:var(--text-muted);">PostMessage from iframe: <span id="iframe-msg-result" data-testid="iframe-message-result" style="color:var(--primary);font-weight:600;">Waiting...</span></span>
+    </div>
+    <!-- Selenium hint -->
+    <div style="margin-top:1rem;background:#1e293b;border-radius:8px;padding:1rem 1.25rem;font-family:monospace;font-size:.75rem;color:#e2e8f0;line-height:1.8;">
+      <span style="color:#7dd3fc;">// Selenium — switch to iframe by ID</span><br>
+      driver.switchTo().frame(<span style="color:#86efac;">"practice-iframe"</span>);<br>
+      WebElement el = driver.findElement(By.id(<span style="color:#86efac;">"iframe-count"</span>));<br>
+      <span style="color:#7dd3fc;">// Switch back</span><br>
+      driver.switchTo().defaultContent();
+    </div>
+  </div>
+
+  <!-- ===== SHADOW DOM ===== -->
+  <div id="shadow-section" class="pz-section" data-testid="section-shadow-dom">
+    <div class="pz-section-title"><span class="pz-badge">2</span> Shadow DOM</div>
+    <div style="font-size:.875rem;color:var(--text-muted);margin-bottom:1rem;">
+      Custom elements below use Shadow DOM (<code>attachShadow</code>). Their internals are encapsulated — regular DOM queries cannot reach inside them.
+    </div>
+
+    <!-- Shadow DOM custom element 1: Profile Card -->
+    <div style="margin-bottom:1.25rem;">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Custom Element: &lt;krn-profile-card&gt; (Shadow Root)</div>
+      <div class="shadow-demo-host" data-testid="shadow-host-1">
+        <span class="shadow-dom-label">Shadow Host</span>
+        <krn-profile-card
+          data-testid="shadow-element-profile-card"
+          user-name="Vijay Kumar"
+          user-role="QA Automation Engineer"
+          user-dept="Quality Assurance"
+        ></krn-profile-card>
+      </div>
+    </div>
+
+    <!-- Shadow DOM custom element 2: Status Badge -->
+    <div style="margin-bottom:1.25rem;">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Custom Element: &lt;krn-status-badge&gt; (Shadow Root)</div>
+      <div class="shadow-demo-host" data-testid="shadow-host-2" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <span class="shadow-dom-label">Shadow Host</span>
+        <krn-status-badge status="active" data-testid="shadow-badge-active"></krn-status-badge>
+        <krn-status-badge status="pending" data-testid="shadow-badge-pending"></krn-status-badge>
+        <krn-status-badge status="rejected" data-testid="shadow-badge-rejected"></krn-status-badge>
+        <krn-status-badge status="hired" data-testid="shadow-badge-hired"></krn-status-badge>
+      </div>
+    </div>
+
+    <!-- Shadow DOM custom element 3: Interactive -->
+    <div>
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Custom Element: &lt;krn-counter&gt; (Shadow Root + Interactive)</div>
+      <div class="shadow-demo-host" data-testid="shadow-host-3">
+        <span class="shadow-dom-label">Shadow Host — Interactive</span>
+        <krn-counter data-testid="shadow-counter" start="0"></krn-counter>
+      </div>
+      <div style="margin-top:.875rem;background:#1e293b;border-radius:8px;padding:1rem 1.25rem;font-family:monospace;font-size:.75rem;color:#e2e8f0;line-height:1.8;">
+        <span style="color:#7dd3fc;">// Playwright — pierce Shadow DOM</span><br>
+        page.locator(<span style="color:#86efac;">'krn-counter >> shadow >> button[data-testid="shadow-inc-btn"]'</span>).click();<br>
+        <span style="color:#7dd3fc;">// JavaScript executor in Selenium</span><br>
+        WebElement host = driver.findElement(By.cssSelector(<span style="color:#86efac;">"krn-counter"</span>));<br>
+        WebElement btn = (WebElement) ((JavascriptExecutor)driver)<br>
+        &nbsp;&nbsp;.executeScript(<span style="color:#86efac;">"return arguments[0].shadowRoot.querySelector('button')"</span>, host);
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PSEUDO ELEMENTS ===== -->
+  <div id="pseudo-section" class="pz-section pseudo-section" data-testid="section-pseudo-elements">
+    <div class="pz-section-title"><span class="pz-badge">3</span> CSS Pseudo-Elements — ::before &amp; ::after</div>
+
+    <div class="grid-2">
+      <!-- ::before demos -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">::before Examples</div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;">Bullet list using ::before</div>
+          <div data-testid="pseudo-before-bullets">
+            <div class="pseudo-before-demo" data-testid="pseudo-before-item-1">Write automated test scripts</div>
+            <div class="pseudo-before-demo" data-testid="pseudo-before-item-2">Review test coverage reports</div>
+            <div class="pseudo-before-demo" data-testid="pseudo-before-item-3">Maintain CI/CD test pipeline</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;">Required field marker via ::before</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;" data-testid="pseudo-required-fields">
+            <label style="font-size:.875rem;font-weight:600;" class="required-field" data-testid="pseudo-before-required-1">Email Address</label>
+            <label style="font-size:.875rem;font-weight:600;" class="required-field" data-testid="pseudo-before-required-2">Phone Number</label>
+            <label style="font-size:.875rem;font-weight:600;" data-testid="pseudo-before-optional">Optional Field (no ::after)</label>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;">Quote block using ::before</div>
+          <div class="pseudo-quote-block" data-testid="pseudo-before-quote">
+            Automation is not a replacement for manual testing — it is an amplifier of quality.
+          </div>
+        </div>
+      </div>
+
+      <!-- ::after demos -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">::after Examples</div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem;">"NEW" badge via ::after</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+            <span class="pseudo-after-badge" data-testid="pseudo-after-new-badge-1" style="font-size:.875rem;font-weight:600;color:var(--text);">Playwright</span>
+            <span class="pseudo-after-badge" data-testid="pseudo-after-new-badge-2" style="font-size:.875rem;font-weight:600;color:var(--text);">AI Testing</span>
+            <span style="font-size:.875rem;font-weight:600;color:var(--text);" data-testid="pseudo-after-no-badge">Selenium</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem;">Hover underline animation via ::after</div>
+          <div style="display:flex;flex-direction:column;gap:.625rem;align-items:flex-start;">
+            <span class="pseudo-underline-anim" data-testid="pseudo-after-underline-1">Browse Open Positions</span>
+            <span class="pseudo-underline-anim" data-testid="pseudo-after-underline-2">Download Test Report</span>
+            <span class="pseudo-underline-anim" data-testid="pseudo-after-underline-3">View My Applications</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;">Pseudo tooltip via ::before &amp; ::after</div>
+          <div style="display:flex;flex-direction:column;gap:.625rem;align-items:flex-start;">
+            <span class="tooltip-pseudo" data-tip="Uses Shadow DOM internally" data-testid="pseudo-tooltip-1">Shadow DOM element</span>
+            <span class="tooltip-pseudo" data-tip="Located via data-testid attribute" data-testid="pseudo-tooltip-2">Practice iFrame</span>
+            <span class="tooltip-pseudo" data-tip="CSS counter() generates the number" data-testid="pseudo-tooltip-3">Counter list below</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Counter list -->
+    <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.75rem;">Auto-numbering via ::before + CSS counter()</div>
+      <ul class="pseudo-counter-list" data-testid="pseudo-counter-list">
+        <li data-testid="pseudo-counter-item-1">Login with valid credentials</li>
+        <li data-testid="pseudo-counter-item-2">Navigate to Jobs page</li>
+        <li data-testid="pseudo-counter-item-3">Apply to QA Engineer position</li>
+        <li data-testid="pseudo-counter-item-4">Upload resume document</li>
+        <li data-testid="pseudo-counter-item-5">Verify success message</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== DOM ATTRIBUTES ===== -->
+  <div id="attrs-section" class="pz-section" data-testid="section-dom-attributes">
+    <div class="pz-section-title"><span class="pz-badge">4</span> DOM Attributes — Static &amp; Dynamic</div>
+
+    <div class="grid-2">
+      <!-- Static attributes -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Static Attributes <span class="attr-badge attr-static">STATIC</span></div>
+        <p style="font-size:.8125rem;color:var(--text-muted);margin-bottom:.875rem;">These attributes are set in HTML and do not change.</p>
+
+        <div style="display:flex;flex-direction:column;gap:.875rem;">
+          <!-- id, class, name, type -->
+          <input
+            id="static-text-input"
+            type="text"
+            name="static_field"
+            class="form-input"
+            placeholder="Has: id, type, name, class, placeholder"
+            maxlength="50"
+            autocomplete="off"
+            aria-label="Static attribute demo input"
+            data-testid="static-attribute-input"
+            data-category="text-input"
+            data-required="true"
+            readonly
+          >
+
+          <button
+            id="static-btn"
+            type="button"
+            class="btn btn-secondary btn-sm"
+            title="This is a static button"
+            aria-label="Static button"
+            tabindex="0"
+            data-testid="static-attribute-button"
+            data-action="demo"
+            data-section="attributes"
+            disabled
+          >Static Button (disabled)</button>
+
+          <a
+            id="static-link"
+            href="#attrs-section"
+            class="link"
+            target="_self"
+            rel="noopener"
+            title="Jump to attributes section"
+            aria-label="Attributes section link"
+            data-testid="static-attribute-link"
+            data-nav="internal"
+          >Static link — all attributes fixed</a>
+        </div>
+
+        <!-- Attribute inspector for static element -->
+        <div style="margin-top:1rem;">
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.5rem;">Attributes on static input:</div>
+          <div class="attr-inspector">
+            <span class="attr-tag">&lt;input</span><br>
+            &nbsp;&nbsp;<span class="attr-name">id</span>=<span class="attr-value">"static-text-input"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">type</span>=<span class="attr-value">"text"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">name</span>=<span class="attr-value">"static_field"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">data-testid</span>=<span class="attr-value">"static-attribute-input"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">data-category</span>=<span class="attr-value">"text-input"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">aria-label</span>=<span class="attr-value">"Static attribute demo input"</span><br>
+            &nbsp;&nbsp;<span class="attr-name">readonly</span><br>
+            <span class="attr-tag">/&gt;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic attributes -->
+      <div>
+        <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Dynamic Attributes <span class="attr-badge attr-dynamic">DYNAMIC</span></div>
+        <p style="font-size:.8125rem;color:var(--text-muted);margin-bottom:.875rem;">These attributes change on interaction. Watch them update in the inspector below.</p>
+
+        <!-- Toggle button - data-active -->
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;"><code>data-active</code> changes on click</div>
+          <button
+            id="dynamic-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            data-active="false"
+            data-state="inactive"
+            data-click-count="0"
+            aria-pressed="false"
+            data-testid="dynamic-toggle-btn"
+            onclick="toggleDynamicBtn(this)"
+          >Toggle State (OFF)</button>
+        </div>
+
+        <!-- Input - data-filled, data-length -->
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;"><code>data-filled</code> &amp; <code>data-char-count</code> updates as you type</div>
+          <input
+            id="dynamic-input"
+            type="text"
+            class="form-input"
+            placeholder="Type here..."
+            maxlength="50"
+            data-filled="false"
+            data-char-count="0"
+            data-valid="false"
+            data-testid="dynamic-attribute-input"
+            oninput="updateDynamicInput(this)"
+          >
+        </div>
+
+        <!-- Progress element - data-progress -->
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;"><code>data-progress</code> changes on each click</div>
+          <div style="display:flex;align-items:center;gap:.875rem;">
+            <div style="flex:1;background:var(--border);border-radius:20px;height:8px;overflow:hidden;">
+              <div
+                id="progress-bar"
+                style="height:100%;width:0%;background:var(--primary);transition:width .3s;border-radius:20px;"
+                data-progress="0"
+                data-testid="dynamic-progress-bar"
+                data-status="empty"
+              ></div>
+            </div>
+            <span id="progress-label" style="font-size:.8125rem;font-weight:700;color:var(--primary);min-width:3rem;" data-testid="progress-label">0%</span>
+          </div>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem;">
+            <button class="btn btn-sm" style="background:var(--primary);color:#fff;" onclick="addProgress(25)" data-testid="progress-add-btn">+25%</button>
+            <button class="btn btn-sm btn-secondary" onclick="resetProgress()" data-testid="progress-reset-btn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Live attribute inspector -->
+        <div>
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.5rem;">Live Attribute Inspector:</div>
+          <div class="attr-inspector" id="live-inspector" data-testid="live-attribute-inspector">Click / type to see attributes update...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full attribute table -->
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+      <div style="font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:.875rem;">Attribute Reference Table</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.8125rem;">
+          <thead>
+            <tr style="background:var(--bg-alt);">
+              <th style="padding:.625rem .875rem;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);" data-testid="attr-table-th-attribute">Attribute</th>
+              <th style="padding:.625rem .875rem;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);" data-testid="attr-table-th-type">Type</th>
+              <th style="padding:.625rem .875rem;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);" data-testid="attr-table-th-example">Example Value</th>
+              <th style="padding:.625rem .875rem;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);" data-testid="attr-table-th-use">Used For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-testid="attr-row-testid"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);" data-testid="attr-cell-name-testid"><code>data-testid</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-static">STATIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:var(--primary);">"login-btn"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Primary automation locator</td></tr>
+            <tr data-testid="attr-row-id"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><code>id</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-static">STATIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:var(--primary);">"username-input"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Unique element identifier</td></tr>
+            <tr data-testid="attr-row-aria"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><code>aria-label</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-static">STATIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:var(--primary);">"Submit form"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Accessibility + automation</td></tr>
+            <tr data-testid="attr-row-active"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><code>data-active</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-dynamic">DYNAMIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:#b45309;">"true" / "false"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Toggle state tracking</td></tr>
+            <tr data-testid="attr-row-filled"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><code>data-filled</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-dynamic">DYNAMIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:#b45309;">"true" / "false"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Field fill state</td></tr>
+            <tr data-testid="attr-row-progress"><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><code>data-progress</code></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);"><span class="attr-badge attr-dynamic">DYNAMIC</span></td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);font-family:monospace;color:#b45309;">"0" → "25" → "100"</td><td style="padding:.5rem .875rem;border-bottom:1px solid var(--border);">Progress value tracking</td></tr>
+            <tr data-testid="attr-row-count"><td style="padding:.5rem .875rem;"><code>data-click-count</code></td><td style="padding:.5rem .875rem;"><span class="attr-badge attr-dynamic">DYNAMIC</span></td><td style="padding:.5rem .875rem;font-family:monospace;color:#b45309;">increments each click</td><td style="padding:.5rem .875rem;">Click counter attribute</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix — Practice Zone</span>
+    <div class="footer-links"><a href="index.html">Practice Hub</a><a href="forms.html">Forms</a><a href="table.html">Table</a><a href="interactions.html">Interactions</a></div>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+/* ===== Shadow DOM Custom Elements ===== */
+
+/* Profile Card */
+customElements.define('krn-profile-card', class extends HTMLElement {
+  connectedCallback() {
+    var shadow = this.attachShadow({ mode: 'open' });
+    var name = this.getAttribute('user-name') || 'User';
+    var role = this.getAttribute('user-role') || 'Role';
+    var dept = this.getAttribute('user-dept') || 'Department';
+    var initials = name.split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase();
+    shadow.innerHTML = `
+      <style>
+        .card{display:flex;align-items:center;gap:1rem;padding:.875rem 1.125rem;background:#fff;border:1px solid #e2e8f0;border-radius:10px;font-family:system-ui,sans-serif;}
+        .avatar{width:48px;height:48px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;flex-shrink:0;}
+        .info{flex:1;}
+        .name{font-size:.9375rem;font-weight:700;color:#1e293b;margin-bottom:.125rem;}
+        .role{font-size:.8125rem;color:#64748b;margin-bottom:.25rem;}
+        .dept{display:inline-block;padding:.15rem .5rem;background:#eff6ff;color:#2563eb;border-radius:4px;font-size:.7rem;font-weight:600;}
+      </style>
+      <div class="card" data-testid="shadow-profile-card-inner">
+        <div class="avatar" data-testid="shadow-avatar">${initials}</div>
+        <div class="info">
+          <div class="name" data-testid="shadow-user-name">${name}</div>
+          <div class="role" data-testid="shadow-user-role">${role}</div>
+          <span class="dept" data-testid="shadow-user-dept">${dept}</span>
+        </div>
+      </div>`;
+  }
+});
+
+/* Status Badge */
+customElements.define('krn-status-badge', class extends HTMLElement {
+  connectedCallback() {
+    var shadow = this.attachShadow({ mode: 'open' });
+    var status = this.getAttribute('status') || 'unknown';
+    var colors = {active:'#059669,#ecfdf5,#6ee7b7', pending:'#d97706,#fffbeb,#fcd34d', rejected:'#dc2626,#fef2f2,#fca5a5', hired:'#2563eb,#eff6ff,#bfdbfe'};
+    var c = (colors[status] || '#64748b,#f8fafc,#e2e8f0').split(',');
+    var labels = {active:'Active',pending:'Pending',rejected:'Rejected',hired:'Hired'};
+    shadow.innerHTML = `
+      <style>
+        .badge{display:inline-flex;align-items:center;gap:.375rem;padding:.35rem .75rem;border-radius:20px;font-size:.8125rem;font-weight:600;border:1px solid;font-family:system-ui,sans-serif;}
+        .dot{width:7px;height:7px;border-radius:50%;}
+      </style>
+      <span class="badge" style="color:${c[0]};background:${c[1]};border-color:${c[2]};" data-testid="shadow-badge-inner-${status}">
+        <span class="dot" style="background:${c[0]};"></span>
+        ${labels[status] || status}
+      </span>`;
+  }
+});
+
+/* Interactive Counter */
+customElements.define('krn-counter', class extends HTMLElement {
+  connectedCallback() {
+    var shadow = this.attachShadow({ mode: 'open' });
+    var count = parseInt(this.getAttribute('start')) || 0;
+    shadow.innerHTML = `
+      <style>
+        :host{display:block;}
+        .wrap{display:flex;align-items:center;gap:1rem;padding:.875rem 1.125rem;background:#fff;border:1px solid #e2e8f0;border-radius:10px;font-family:system-ui,sans-serif;}
+        .num{font-size:2rem;font-weight:800;color:#2563eb;min-width:3rem;text-align:center;}
+        .btn{padding:.5rem 1rem;border-radius:7px;font-size:.875rem;font-weight:600;cursor:pointer;border:1px solid;transition:background .2s;}
+        .inc{background:#2563eb;color:#fff;border-color:#2563eb;} .inc:hover{background:#1d4ed8;}
+        .dec{background:#f1f5f9;color:#334155;border-color:#e2e8f0;} .dec:hover{background:#e2e8f0;}
+        .rst{background:#fef2f2;color:#dc2626;border-color:#fca5a5;} .rst:hover{background:#fee2e2;}
+        .label{font-size:.8125rem;color:#64748b;}
+      </style>
+      <div class="wrap">
+        <button class="btn dec" data-testid="shadow-dec-btn" id="dec">−</button>
+        <div style="text-align:center;">
+          <div class="num" id="num" data-testid="shadow-count-display">${count}</div>
+          <div class="label">Shadow Counter</div>
+        </div>
+        <button class="btn inc" data-testid="shadow-inc-btn" id="inc">+</button>
+        <button class="btn rst" data-testid="shadow-reset-btn" id="rst">Reset</button>
+      </div>`;
+    shadow.getElementById('inc').addEventListener('click', function(){count++;shadow.getElementById('num').textContent=count;});
+    shadow.getElementById('dec').addEventListener('click', function(){count--;shadow.getElementById('num').textContent=count;});
+    shadow.getElementById('rst').addEventListener('click', function(){count=0;shadow.getElementById('num').textContent=0;});
+  }
+});
+
+/* ===== Dynamic Attributes ===== */
+function toggleDynamicBtn(btn){
+  var active = btn.getAttribute('data-active') === 'false';
+  var clickCount = parseInt(btn.getAttribute('data-click-count')) + 1;
+  btn.setAttribute('data-active', String(active));
+  btn.setAttribute('data-state', active ? 'active' : 'inactive');
+  btn.setAttribute('data-click-count', clickCount);
+  btn.setAttribute('aria-pressed', String(active));
+  btn.textContent = 'Toggle State (' + (active ? 'ON' : 'OFF') + ')';
+  btn.style.background = active ? 'var(--primary)' : '';
+  btn.style.color = active ? '#fff' : '';
+  btn.style.borderColor = active ? 'var(--primary)' : '';
+  updateInspector();
+  showToast('data-active → ' + active + ' | data-click-count → ' + clickCount, 'info', 2000);
+}
+
+function updateDynamicInput(inp){
+  var val = inp.value;
+  inp.setAttribute('data-char-count', val.length);
+  inp.setAttribute('data-filled', val.length > 0 ? 'true' : 'false');
+  inp.setAttribute('data-valid', val.length >= 3 ? 'true' : 'false');
+  updateInspector();
+}
+
+var progressVal = 0;
+function addProgress(amount){
+  progressVal = Math.min(100, progressVal + amount);
+  var bar = document.getElementById('progress-bar');
+  bar.style.width = progressVal + '%';
+  bar.setAttribute('data-progress', progressVal);
+  bar.setAttribute('data-status', progressVal === 0 ? 'empty' : progressVal === 100 ? 'complete' : 'in-progress');
+  document.getElementById('progress-label').textContent = progressVal + '%';
+  if(progressVal === 100) showToast('Progress complete!', 'success');
+  updateInspector();
+}
+function resetProgress(){progressVal=0;addProgress(0);}
+
+function updateInspector(){
+  var btn = document.getElementById('dynamic-toggle-btn');
+  var inp = document.getElementById('dynamic-input');
+  var bar = document.getElementById('progress-bar');
+  document.getElementById('live-inspector').innerHTML =
+    '<span style="color:#94a3b8">// dynamic-toggle-btn</span>\n' +
+    '<span style="color:#7dd3fc">&lt;button</span>\n' +
+    '  <span style="color:#a5f3fc">data-active</span>=<span style="color:#86efac">"' + btn.getAttribute('data-active') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">data-state</span>=<span style="color:#86efac">"' + btn.getAttribute('data-state') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">data-click-count</span>=<span style="color:#86efac">"' + btn.getAttribute('data-click-count') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">aria-pressed</span>=<span style="color:#86efac">"' + btn.getAttribute('aria-pressed') + '"</span>\n' +
+    '<span style="color:#7dd3fc">/&gt;</span>\n\n' +
+    '<span style="color:#94a3b8">// dynamic-attribute-input</span>\n' +
+    '<span style="color:#7dd3fc">&lt;input</span>\n' +
+    '  <span style="color:#a5f3fc">data-char-count</span>=<span style="color:#86efac">"' + inp.getAttribute('data-char-count') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">data-filled</span>=<span style="color:#86efac">"' + inp.getAttribute('data-filled') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">data-valid</span>=<span style="color:#86efac">"' + inp.getAttribute('data-valid') + '"</span>\n' +
+    '<span style="color:#7dd3fc">/&gt;</span>\n\n' +
+    '<span style="color:#94a3b8">// dynamic-progress-bar</span>\n' +
+    '<span style="color:#7dd3fc">&lt;div</span>\n' +
+    '  <span style="color:#a5f3fc">data-progress</span>=<span style="color:#86efac">"' + bar.getAttribute('data-progress') + '"</span>\n' +
+    '  <span style="color:#a5f3fc">data-status</span>=<span style="color:#86efac">"' + bar.getAttribute('data-status') + '"</span>\n' +
+    '<span style="color:#7dd3fc">/&gt;</span>';
+}
+
+/* ===== iFrame postMessage ===== */
+window.addEventListener('message', function(e){
+  var r = document.getElementById('iframe-msg-result');
+  if(e.data && e.data.type === 'iframe-count'){r.textContent='Counter = '+e.data.value;}
+  else if(e.data && e.data.type === 'iframe-form'){r.textContent='Form: '+e.data.name+' applied for '+e.data.role;showToast('iFrame form received!','success');}
+});
+function reloadIframe(){document.getElementById('practice-iframe').src='iframe-content.html';showToast('iFrame reloaded','info');}
+
+/* init inspector */
+updateInspector();
+</script>
+</body>
+</html>

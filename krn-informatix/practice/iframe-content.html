@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFrame Content — KRN Informatix Practice</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#eff6ff,#f5f3ff);min-height:100vh;padding:1.5rem;color:#1e293b;}
+.iframe-card{background:#fff;border-radius:12px;padding:1.75rem;max-width:500px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.1);}
+.iframe-header{text-align:center;margin-bottom:1.25rem;}
+.iframe-logo{width:48px;height:48px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;margin:0 auto .875rem;}
+h1{font-size:1.125rem;font-weight:700;color:#1e293b;margin-bottom:.25rem;}
+.subtitle{font-size:.8125rem;color:#64748b;}
+.badge{display:inline-flex;align-items:center;gap:.375rem;padding:.25rem .625rem;border-radius:20px;font-size:.75rem;font-weight:600;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;margin:.25rem;}
+.counter-box{background:#f0fdf4;border:2px solid #6ee7b7;border-radius:10px;padding:1.25rem;text-align:center;margin:1.25rem 0;cursor:pointer;transition:background .2s;}
+.counter-box:hover{background:#d1fae5;}
+.count-num{font-size:2.5rem;font-weight:800;color:#059669;}
+.count-label{font-size:.8125rem;color:#065f46;margin-top:.25rem;}
+.form-row{margin-bottom:.875rem;}
+.form-row label{display:block;font-size:.8125rem;font-weight:600;color:#334155;margin-bottom:.375rem;}
+.form-row input,.form-row select{width:100%;padding:.5rem .75rem;border:1px solid #e2e8f0;border-radius:6px;font-size:.875rem;outline:none;}
+.form-row input:focus,.form-row select:focus{border-color:#2563eb;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.125rem;background:#2563eb;color:#fff;border:none;border-radius:7px;font-size:.875rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.btn:hover{background:#1d4ed8;}
+.btn-secondary{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;}
+.btn-secondary:hover{background:#e2e8f0;}
+.result-box{margin-top:.875rem;padding:.75rem 1rem;border-radius:8px;font-size:.875rem;display:none;}
+.result-success{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;}
+.iframe-footer{text-align:center;margin-top:1.25rem;font-size:.75rem;color:#94a3b8;}
+.tabs{display:flex;border-bottom:2px solid #e2e8f0;margin-bottom:1.25rem;}
+.tab{padding:.5rem 1rem;font-size:.8125rem;font-weight:600;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.tab.active{color:#2563eb;border-bottom-color:#2563eb;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+</style>
+</head>
+<body>
+<div class="iframe-card">
+  <div class="iframe-header">
+    <div class="iframe-logo">KI</div>
+    <h1 data-testid="iframe-title">KRN Informatix — Embedded Content</h1>
+    <p class="subtitle">This page is loaded inside an iFrame</p>
+    <div style="margin-top:.625rem;">
+      <span class="badge" data-testid="iframe-badge-source">source: iframe-content.html</span>
+      <span class="badge" data-testid="iframe-badge-mode">mode: practice</span>
+    </div>
+  </div>
+
+  <!-- Tabs inside iframe -->
+  <div class="tabs" data-testid="iframe-tabs">
+    <div class="tab active" onclick="switchTab('counter')" data-testid="iframe-tab-counter">Counter</div>
+    <div class="tab" onclick="switchTab('form')" data-testid="iframe-tab-form">Mini Form</div>
+    <div class="tab" onclick="switchTab('info')" data-testid="iframe-tab-info">Info</div>
+  </div>
+
+  <!-- Tab: Counter -->
+  <div id="tab-counter" class="tab-content active" data-testid="iframe-tab-counter-content">
+    <div class="counter-box" id="iframe-counter" data-testid="iframe-counter-box" onclick="incrementCounter()">
+      <div class="count-num" id="iframe-count" data-testid="iframe-count">0</div>
+      <div class="count-label">Click to increment</div>
+    </div>
+    <div style="display:flex;gap:.625rem;justify-content:center;">
+      <button class="btn" onclick="incrementCounter()" data-testid="iframe-increment-btn">+1 Count</button>
+      <button class="btn btn-secondary" onclick="resetCounter()" data-testid="iframe-reset-btn">Reset</button>
+      <button class="btn btn-secondary" onclick="sendToParent()" data-testid="iframe-send-parent-btn">Send to Parent</button>
+    </div>
+    <div style="margin-top:.875rem;font-size:.8125rem;color:#64748b;text-align:center;" data-testid="iframe-counter-status" id="counter-status"></div>
+  </div>
+
+  <!-- Tab: Mini Form -->
+  <div id="tab-form" class="tab-content" data-testid="iframe-tab-form-content">
+    <div class="form-row">
+      <label for="if-name">Your Name</label>
+      <input type="text" id="if-name" placeholder="Enter name" data-testid="iframe-name-input">
+    </div>
+    <div class="form-row">
+      <label for="if-role">Preferred Role</label>
+      <select id="if-role" data-testid="iframe-role-select">
+        <option value="">Select role</option>
+        <option>QA Automation Engineer</option>
+        <option>Manual Test Analyst</option>
+        <option>Performance Test Engineer</option>
+        <option>QA Manager</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="if-msg">Message</label>
+      <input type="text" id="if-msg" placeholder="Write something..." data-testid="iframe-message-input">
+    </div>
+    <button class="btn" onclick="submitIframeForm()" data-testid="iframe-form-submit-btn">Submit</button>
+    <div class="result-box result-success" id="iframe-form-result" data-testid="iframe-form-result"></div>
+  </div>
+
+  <!-- Tab: Info -->
+  <div id="tab-info" class="tab-content" data-testid="iframe-tab-info-content">
+    <div style="font-size:.8125rem;color:#334155;line-height:1.8;">
+      <p style="margin-bottom:.875rem;"><strong>What is an iFrame?</strong><br>An iFrame (Inline Frame) embeds another HTML document within the current page. Common in automation practice to test switching between frames.</p>
+      <p style="margin-bottom:.875rem;"><strong>Key Attributes:</strong></p>
+      <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.375rem;">
+        <li><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;">src</code> — URL of embedded page</li>
+        <li><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;">id</code> — for switching: <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;">driver.switchTo().frame("iframe-id")</code></li>
+        <li><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;">title</code> — accessibility &amp; locator</li>
+        <li><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;">data-testid</code> — custom locator</li>
+      </ul>
+      <p style="margin-top:.875rem;"><strong>Selenium example:</strong></p>
+      <pre style="background:#1e293b;color:#e2e8f0;padding:.75rem 1rem;border-radius:6px;font-size:.75rem;overflow-x:auto;">driver.switchTo().frame("practice-iframe");
+// interact with iframe elements
+driver.findElement(By.id("iframe-count"));
+driver.switchTo().defaultContent();</pre>
+    </div>
+  </div>
+
+  <div class="iframe-footer" data-testid="iframe-footer">
+    &copy; 2025 KRN Informatix — iFrame Practice Content
+  </div>
+</div>
+
+<script>
+var count=0;
+function incrementCounter(){count++;document.getElementById('iframe-count').textContent=count;}
+function resetCounter(){count=0;document.getElementById('iframe-count').textContent=0;document.getElementById('counter-status').textContent='';}
+function sendToParent(){
+  try{window.parent.postMessage({type:'iframe-count',value:count},'*');}catch(e){}
+  document.getElementById('counter-status').textContent='Sent count '+count+' to parent page';
+}
+function submitIframeForm(){
+  var n=document.getElementById('if-name').value.trim();
+  var r=document.getElementById('if-role').value;
+  var m=document.getElementById('if-msg').value.trim();
+  var res=document.getElementById('iframe-form-result');
+  if(!n||!r){res.textContent='Please fill Name and Role.';res.style.background='#fef2f2';res.style.borderColor='#fca5a5';res.style.color='#991b1b';res.style.display='block';return;}
+  res.textContent='Submitted! Name: '+n+' | Role: '+r+(m?' | Message: '+m:'');
+  res.style.background='#ecfdf5';res.style.borderColor='#6ee7b7';res.style.color='#065f46';
+  res.style.display='block';
+  try{window.parent.postMessage({type:'iframe-form',name:n,role:r,message:m},'*');}catch(e){}
+}
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active');});
+  event.target.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Submitted — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="success-page" data-testid="success-page">
+  <div class="success-card" data-testid="success-card">
+    <div class="success-anim" data-testid="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 data-testid="success-title">Application Submitted!</h1>
+    <p data-testid="success-message">
+      Thank you, <strong id="applicant-name">Applicant</strong>! Your application has been successfully submitted to KRN Informatix.
+    </p>
+    <div class="success-ref" id="app-ref" data-testid="application-ref">APP-2025-XXXXX</div>
+    <p style="font-size:.8125rem;color:var(--text-light);margin-top:.25rem;">Save this reference number for tracking</p>
+
+    <div class="success-info-grid" id="success-info" data-testid="success-info-grid">
+      <div class="success-info-item">
+        <div class="success-info-label">Position Applied</div>
+        <div class="success-info-value" id="s-job-title" data-testid="success-job-title">—</div>
+      </div>
+      <div class="success-info-item">
+        <div class="success-info-label">Location</div>
+        <div class="success-info-value" id="s-job-loc" data-testid="success-job-location">—</div>
+      </div>
+      <div class="success-info-item">
+        <div class="success-info-label">Application Status</div>
+        <div class="success-info-value" style="color:var(--warning);" data-testid="success-status">Under Review</div>
+      </div>
+      <div class="success-info-item">
+        <div class="success-info-label">Expected Response</div>
+        <div class="success-info-value" data-testid="success-response-time">3–5 Business Days</div>
+      </div>
+    </div>
+
+    <div style="background:var(--primary-light);border:1px solid var(--primary-border);border-radius:var(--radius);padding:1rem;text-align:left;margin:1rem 0;" data-testid="next-steps-section">
+      <div style="font-size:.8125rem;font-weight:700;color:var(--primary);margin-bottom:.625rem;">What Happens Next?</div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;">
+        <div style="display:flex;align-items:flex-start;gap:.625rem;font-size:.8125rem;color:var(--text-body);" data-testid="next-step-1"><span style="width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.65rem;flex-shrink:0;">1</span><span>Our HR team will review your application within 3–5 business days.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:.625rem;font-size:.8125rem;color:var(--text-body);" data-testid="next-step-2"><span style="width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.65rem;flex-shrink:0;">2</span><span>Shortlisted candidates will be contacted for an initial phone/video screening.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:.625rem;font-size:.8125rem;color:var(--text-body);" data-testid="next-step-3"><span style="width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.65rem;flex-shrink:0;">3</span><span>Technical interviews will follow for qualified candidates.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:.625rem;font-size:.8125rem;color:var(--text-body);" data-testid="next-step-4"><span style="width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.65rem;flex-shrink:0;">4</span><span>Final offer and onboarding for selected candidates.</span></div>
+      </div>
+    </div>
+
+    <div class="success-actions" data-testid="success-actions">
+      <a href="my-applications.html" class="btn btn-primary" data-testid="view-my-apps-btn">View My Applications</a>
+      <a href="jobs.html" class="btn btn-secondary" data-testid="browse-more-btn">Browse More Jobs</a>
+      <a href="home.html" class="btn btn-ghost" data-testid="go-home-btn">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+var ref = sessionStorage.getItem('krn_app_ref') || ('APP-' + new Date().getFullYear() + '-' + (Math.floor(Math.random()*90000)+10000));
+var jobTitle = sessionStorage.getItem('krn_app_job') || 'QA Engineer';
+var jobLoc = sessionStorage.getItem('krn_app_loc') || 'Chennai';
+var appName = sessionStorage.getItem('krn_app_name') || getSession().username;
+
+document.getElementById('app-ref').textContent = ref;
+document.getElementById('applicant-name').textContent = appName;
+document.getElementById('s-job-title').textContent = jobTitle;
+document.getElementById('s-job-loc').textContent = jobLoc;
+
+sessionStorage.removeItem('krn_app_ref');
+sessionStorage.removeItem('krn_app_job');
+sessionStorage.removeItem('krn_app_loc');
+sessionStorage.removeItem('krn_app_name');
+
+setTimeout(function () {
+    showToast('Application submitted successfully! Reference: ' + ref, 'success', 5000);
+}, 400);
+</script>
+</body>
+</html>

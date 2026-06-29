@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — KRN Informatix</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card" style="max-width:500px;">
+  <div class="auth-brand">
+    <div class="auth-brand-icon">KI</div>
+    <div class="auth-brand-text">
+      <span class="auth-brand-name">KRN Informatix</span>
+      <span class="auth-brand-sub">Create New Account</span>
+    </div>
+  </div>
+
+  <div id="reg-msg" class="form-msg"></div>
+
+  <form id="reg-form" novalidate>
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="first-name">First Name <span class="req">*</span></label>
+        <input id="first-name" type="text" class="form-input" placeholder="First name" maxlength="50" data-testid="first-name-input">
+        <span id="first-name-err" class="field-err" role="alert"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="last-name">Last Name <span class="req">*</span></label>
+        <input id="last-name" type="text" class="form-input" placeholder="Last name" maxlength="50" data-testid="last-name-input">
+        <span id="last-name-err" class="field-err" role="alert"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+      <input id="email" type="email" class="form-input" placeholder="you@example.com" maxlength="100" data-testid="email-input">
+      <span id="email-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="phone">Phone Number <span class="req">*</span></label>
+      <input id="phone" type="tel" class="form-input" placeholder="10-digit mobile number" maxlength="10" data-testid="phone-input" inputmode="numeric">
+      <span id="phone-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-username">Username <span class="req">*</span></label>
+      <input id="reg-username" type="text" class="form-input" placeholder="Choose a username" maxlength="30" data-testid="reg-username-input" autocomplete="username">
+      <span id="reg-username-err" class="field-err" role="alert"></span>
+      <span class="field-hint">Use letters and numbers only, min 3 characters.</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input id="reg-password" type="password" class="form-input" placeholder="Min 8 characters" maxlength="100" data-testid="reg-password-input" autocomplete="new-password">
+        <button type="button" class="input-icon-btn" onclick="toggleEye('reg-password','eye2')" aria-label="Toggle">
+          <svg id="eye2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <span id="reg-password-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="confirm-password">Confirm Password <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input id="confirm-password" type="password" class="form-input" placeholder="Re-enter password" maxlength="100" data-testid="confirm-password-input" autocomplete="new-password">
+        <button type="button" class="input-icon-btn" onclick="toggleEye('confirm-password','eye3')" aria-label="Toggle">
+          <svg id="eye3" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <span id="confirm-password-err" class="field-err" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-check" data-testid="terms-label">
+        <input type="checkbox" id="terms" data-testid="terms-checkbox">
+        <span>I agree to the <a href="#" onclick="return false">Terms of Service</a> and <a href="#" onclick="return false">Privacy Policy</a></span>
+      </label>
+      <span id="terms-err" class="field-err" role="alert"></span>
+    </div>
+
+    <button type="submit" id="reg-btn" class="btn btn-primary btn-block" data-testid="register-btn">
+      Create Account
+    </button>
+  </form>
+
+  <p class="auth-footer-text">
+    Already have an account? <a href="index.html" data-testid="login-link">Sign in</a>
+  </p>
+</div>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/utils.js"></script>
+<script>
+function toggleEye(inputId, svgId) {
+    var inp = document.getElementById(inputId);
+    var svg = document.getElementById(svgId);
+    var isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    svg.innerHTML = isText
+        ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+}
+
+document.getElementById('reg-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fn = document.getElementById('first-name').value.trim();
+    var ln = document.getElementById('last-name').value.trim();
+    var em = document.getElementById('email').value.trim();
+    var ph = document.getElementById('phone').value.trim();
+    var un = document.getElementById('reg-username').value.trim();
+    var pw = document.getElementById('reg-password').value;
+    var cp = document.getElementById('confirm-password').value;
+    var tc = document.getElementById('terms').checked;
+    var ok = true;
+
+    var checks = [
+        ['first-name', required(fn, 'First name')],
+        ['last-name', required(ln, 'Last name')],
+        ['email', validEmail(em)],
+        ['phone', validPhone(ph)],
+        ['reg-username', !un ? 'Username is required.' : un.length < 3 ? 'Min 3 characters.' : /[^a-z0-9_]/i.test(un) ? 'Letters, numbers, and underscores only.' : ''],
+        ['reg-password', validPassword(pw)],
+        ['confirm-password', !cp ? 'Please confirm your password.' : cp !== pw ? 'Passwords do not match.' : '']
+    ];
+
+    checks.forEach(function (c) {
+        if (c[1]) { showFieldErr(c[0], c[1]); ok = false; } else clearFieldErr(c[0]);
+    });
+
+    var termsErr = document.getElementById('terms-err');
+    if (!tc) { termsErr.textContent = 'Please accept the terms to continue.'; termsErr.classList.add('show'); ok = false; }
+    else { termsErr.textContent = ''; termsErr.classList.remove('show'); }
+
+    if (!ok) return;
+
+    var btn = document.getElementById('reg-btn');
+    btn.classList.add('loading');
+    btn.textContent = '';
+
+    setTimeout(function () {
+        btn.classList.remove('loading');
+        btn.textContent = 'Create Account';
+        showToast('Account created! Please log in with your credentials.', 'success', 3000);
+        setTimeout(function () { window.location.href = 'index.html'; }, 2500);
+    }, 900);
+});
+
+document.querySelectorAll('.form-input').forEach(function (el) {
+    el.addEventListener('input', function () { clearFieldErr(el.id); hideMsg('reg-msg'); });
+});
+</script>
+</body>
+</html>

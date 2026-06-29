@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Grid — Practice Zone — KRN Informatix</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.pz-section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;}
+.pz-section-title{font-size:1rem;font-weight:700;color:var(--text);padding-bottom:.75rem;margin-bottom:1rem;border-bottom:2px solid var(--primary-light);}
+.grid-table{width:100%;border-collapse:collapse;font-size:.8125rem;}
+.grid-table th{background:var(--bg-alt);padding:.75rem .875rem;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);white-space:nowrap;position:sticky;top:0;z-index:2;}
+.grid-table th.sortable{cursor:pointer;user-select:none;transition:background .15s;}
+.grid-table th.sortable:hover{background:#e2e8f0;}
+.sort-icon{display:inline-flex;flex-direction:column;gap:1px;margin-left:.375rem;vertical-align:middle;}
+.sort-icon svg{width:8px;height:8px;fill:currentColor;opacity:.3;}
+.sort-icon svg.active{opacity:1;fill:var(--primary);}
+.grid-table td{padding:.625rem .875rem;border-bottom:1px solid var(--border);color:var(--text-body);vertical-align:middle;}
+.grid-table tr:last-child td{border-bottom:none;}
+.grid-table tr:hover td{background:#f8fafc;}
+.grid-table tr.selected td{background:var(--primary-light);}
+.grid-table td.cb-col{width:36px;text-align:center;}
+.badge-completed{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;}
+.badge-pending{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+.badge-inprogress{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;}
+.table-outer{overflow-x:auto;border:1px solid var(--border);border-radius:10px;}
+.pagination{display:flex;align-items:center;gap:.375rem;flex-wrap:wrap;}
+.page-btn{padding:.375rem .75rem;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:.8125rem;color:var(--text-body);cursor:pointer;transition:all .15s;min-width:36px;text-align:center;}
+.page-btn:hover{border-color:var(--primary);color:var(--primary);}
+.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.page-btn:disabled{opacity:.4;cursor:not-allowed;}
+.col-filter{width:100%;padding:.35rem .5rem;border:1px solid var(--border);border-radius:5px;font-size:.75rem;color:var(--text-body);background:#fff;outline:none;}
+.col-filter:focus{border-color:var(--primary);}
+.col-filter-row th{background:#fff;padding:.375rem .5rem;position:sticky;top:38px;z-index:1;}
+.toolbar-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem;}
+.search-char-count{font-size:.75rem;color:var(--text-muted);}
+.bulk-actions{display:flex;align-items:center;gap:.625rem;padding:.5rem .875rem;background:var(--primary-light);border-radius:8px;font-size:.8125rem;color:var(--primary);font-weight:600;}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../home.html" class="navbar-brand" data-testid="brand-logo">
+      <div class="brand-icon">KI</div>
+      <div class="brand-label"><span class="brand-name">KRN Informatix</span><span class="brand-sub">Career Portal</span></div>
+    </a>
+        <nav class="navbar-nav" id="main-nav">
+      <a href="index.html" class="nav-link active" data-testid="nav-practice"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Practice</a>
+      <div class="dropdown-wrap" data-testid="nav-real-examples">
+        <button class="nav-link dropdown-trigger" data-testid="nav-real-examples-btn" onclick="this.closest('.dropdown-wrap').classList.toggle('open')" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Real Examples <svg class="dropdown-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown-menu" data-testid="nav-real-examples-menu">
+          <a href="../home.html" class="dropdown-item" data-testid="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+          <a href="../jobs.html" class="dropdown-item" data-testid="nav-jobs"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Browse Jobs</a>
+          <a href="../my-applications.html" class="dropdown-item" data-testid="nav-my-apps"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Applications</a>
+          <a href="../contact.html" class="dropdown-item" data-testid="nav-contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-right">
+      <div class="nav-user"><div class="nav-avatar" data-avatar>VI</div><span class="nav-username" data-user>vijay</span></div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-btn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      <button class="navbar-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1>Data Grid &amp; Table</h1>
+    <p>50 records — pagination, sort, search, filters, checkboxes, CSV download</p>
+  </div>
+
+  <div class="pz-section" data-testid="section-data-grid">
+    <!-- Toolbar -->
+    <div class="toolbar-row" data-testid="table-toolbar">
+      <!-- Search with char limit -->
+      <div style="position:relative;flex:1;min-width:200px;">
+        <svg style="position:absolute;left:.625rem;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:#94a3b8;fill:none;stroke-width:2;pointer-events:none;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="tbl-search" type="text" class="form-input" placeholder="Search (max 30 chars)..." style="padding-left:2rem;max-width:320px;" maxlength="30" data-testid="table-search-input" oninput="updateCharCount();applyFilters();">
+        <span class="search-char-count" style="position:absolute;right:.625rem;top:50%;transform:translateY(-50%);" data-testid="search-char-count"><span id="char-used">0</span>/30</span>
+      </div>
+
+      <!-- Status filter -->
+      <select id="tbl-status" class="form-select" style="width:auto;" data-testid="table-status-filter" onchange="applyFilters()">
+        <option value="">All Status</option>
+        <option value="Completed">Completed</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Pending">Pending</option>
+      </select>
+
+      <!-- Rows per page -->
+      <select id="tbl-perpage" class="form-select" style="width:auto;" data-testid="table-rows-per-page" onchange="applyFilters()">
+        <option value="5">5 / page</option>
+        <option value="10" selected>10 / page</option>
+        <option value="25">25 / page</option>
+        <option value="50">50 / page</option>
+      </select>
+
+      <!-- CSV Download -->
+      <button class="btn btn-secondary btn-sm" onclick="downloadCSV()" data-testid="download-csv-btn">
+        <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CSV
+      </button>
+    </div>
+
+    <!-- Bulk actions bar (visible when rows selected) -->
+    <div id="bulk-bar" style="display:none;margin-bottom:.875rem;" data-testid="bulk-action-bar">
+      <div class="bulk-actions">
+        <span><span id="selected-count">0</span> row(s) selected</span>
+        <button class="btn btn-sm" style="background:var(--primary);color:#fff;" onclick="bulkMarkCompleted()" data-testid="bulk-complete-btn">Mark Completed</button>
+        <button class="btn btn-sm btn-danger" onclick="bulkDelete()" data-testid="bulk-delete-btn">Delete Selected</button>
+        <button class="btn btn-sm btn-ghost" onclick="clearSelection()" data-testid="clear-selection-btn">Clear Selection</button>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.625rem;font-size:.8125rem;color:var(--text-muted);">
+      <span data-testid="table-result-info">Showing <span id="tbl-from">1</span>–<span id="tbl-to">10</span> of <span id="tbl-total">50</span> records</span>
+      <div id="status-summary" style="display:flex;gap:.5rem;" data-testid="status-summary"></div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-outer" data-testid="table-wrapper">
+      <table class="grid-table" id="main-table" data-testid="data-grid-table">
+        <thead>
+          <tr id="header-row">
+            <th class="cb-col"><input type="checkbox" id="select-all-cb" data-testid="select-all-checkbox" onchange="toggleSelectAll(this)"></th>
+            <th class="sortable" onclick="sortBy('id')" data-col="id" data-testid="th-id">ID <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('name')" data-col="name" data-testid="th-name">Name <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('department')" data-col="department" data-testid="th-department">Department <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('task')" data-col="task" data-testid="th-task">Task <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('dueDate')" data-col="dueDate" data-testid="th-due-date">Due Date <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('priority')" data-col="priority" data-testid="th-priority">Priority <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th class="sortable" onclick="sortBy('status')" data-col="status" data-testid="th-status">Status <span class="sort-icon"><svg viewBox="0 0 8 4"><path d="M0 4l4-4 4 4z"/></svg><svg viewBox="0 0 8 4"><path d="M0 0l4 4 4-4z"/></svg></span></th>
+            <th data-testid="th-actions">Actions</th>
+          </tr>
+          <tr class="col-filter-row" id="col-filter-row">
+            <th></th>
+            <th><input type="text" class="col-filter" placeholder="Filter ID" data-col="id" data-testid="col-filter-id" oninput="applyFilters()"></th>
+            <th><input type="text" class="col-filter" placeholder="Filter Name" data-col="name" data-testid="col-filter-name" oninput="applyFilters()"></th>
+            <th><input type="text" class="col-filter" placeholder="Filter Dept" data-col="department" data-testid="col-filter-department" oninput="applyFilters()"></th>
+            <th><input type="text" class="col-filter" placeholder="Filter Task" data-col="task" data-testid="col-filter-task" oninput="applyFilters()"></th>
+            <th><input type="text" class="col-filter" placeholder="Filter Date" data-col="dueDate" data-testid="col-filter-date" oninput="applyFilters()"></th>
+            <th>
+              <select class="col-filter" data-col="priority" data-testid="col-filter-priority" onchange="applyFilters()">
+                <option value="">All</option><option>High</option><option>Medium</option><option>Low</option>
+              </select>
+            </th>
+            <th>
+              <select class="col-filter" data-col="status" data-testid="col-filter-status" onchange="applyFilters()">
+                <option value="">All</option><option>Completed</option><option>In Progress</option><option>Pending</option>
+              </select>
+            </th>
+            <th><button class="btn btn-ghost btn-sm" onclick="clearFilters()" data-testid="clear-filters-btn">Clear</button></th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body" data-testid="table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div id="tbl-empty" style="display:none;text-align:center;padding:3rem 1rem;" data-testid="table-empty-state">
+      <svg style="width:48px;height:48px;stroke:#cbd5e1;fill:none;stroke-width:1.5;stroke-linecap:round;margin-bottom:1rem;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3 style="color:var(--text-light);font-size:.9375rem;">No records found</h3>
+      <p style="color:var(--text-muted);font-size:.8125rem;">Try adjusting your search or filters</p>
+    </div>
+
+    <!-- Pagination -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1rem;flex-wrap:wrap;gap:.75rem;">
+      <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:var(--text-muted);">
+        Page <select id="page-selector" class="form-select" style="width:auto;padding:.25rem .75rem;font-size:.8125rem;" data-testid="page-selector" onchange="goToPage(parseInt(this.value))"></select>
+        of <span id="total-pages">5</span>
+      </div>
+      <div class="pagination" data-testid="pagination-controls">
+        <button class="page-btn" id="btn-first" onclick="goToPage(1)" data-testid="page-first-btn">«</button>
+        <button class="page-btn" id="btn-prev" onclick="goToPage(currentPage-1)" data-testid="page-prev-btn">‹</button>
+        <div id="page-numbers" style="display:flex;gap:.375rem;"></div>
+        <button class="page-btn" id="btn-next" onclick="goToPage(currentPage+1)" data-testid="page-next-btn">›</button>
+        <button class="page-btn" id="btn-last" onclick="goToPage(totalPages)" data-testid="page-last-btn">»</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="fi">KI</div> KRN Informatix</div>
+    <span class="footer-copy">&copy; 2025 KRN Informatix — Practice Zone</span>
+    <div class="footer-links"><a href="index.html">Practice Hub</a><a href="forms.html">Forms</a><a href="interactions.html">Interactions</a><a href="elements.html">Elements</a></div>
+  </div>
+</footer>
+
+<div id="toast-stack" class="toast-stack"></div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script>
+requireLogin();
+fillUserInfo();
+
+/* ---------- Data Generation ---------- */
+var names=['Aditya Sharma','Bharati Rao','Chandan Kumar','Divya Nair','Elan Rajan','Farida Begum','Ganesh Patel','Harini Devi','Imran Khan','Jaya Lakshmi','Karthik Subbu','Lakshmi Priya','Manohar Das','Nandini Mehta','Omkar Joshi','Priya Venkat','Qasim Ali','Ravi Shankar','Savitha Reddy','Tarun Bose','Uma Iyer','Vijay Kumar','Waqar Ahmed','Xian Li','Yamini Rao','Zubair Sheikh','Ananya Roy','Balu Krishnan','Chitra Pillai','Deepak Singh','Esha Gupta','Farhan Malik','Gita Desai','Harish Nath','Indira Varma','Jagdish Tiwari','Kavitha Sundaram','Lokesh Patil','Meera Balaji','Narayan Hegde','Ojas Thakur','Padma Rajan','Ramesh Chand','Sudha Goyal','Tarana Qureshi','Umesh Bhat','Vandana Shetty','Waris Ansari','Yashica Puri','Zohra Begum'];
+var depts=['QA Automation','Manual Testing','Performance','API Testing','Mobile QA','DevOps QA','Security Testing','Test Management'];
+var tasks=['Write test cases','Execute regression suite','Review test plans','Create automation scripts','Perform smoke testing','Update test data','Fix flaky tests','Generate test reports','Conduct code review','Setup CI pipeline','Run load tests','Security scan','API validation','Database testing','Cross-browser testing'];
+var priorities=['High','Medium','Low'];
+var statuses=['Completed','In Progress','Pending'];
+var dates=['2025-07-01','2025-07-05','2025-07-10','2025-07-15','2025-07-20','2025-07-25','2025-08-01','2025-08-05','2025-08-10','2025-08-15'];
+
+var allData=names.map(function(n,i){
+  return {
+    id:1001+i,
+    name:n,
+    department:depts[i%depts.length],
+    task:tasks[i%tasks.length],
+    dueDate:dates[i%dates.length],
+    priority:priorities[i%priorities.length],
+    status:statuses[i%statuses.length],
+    selected:false
+  };
+});
+
+var filteredData=[].concat(allData);
+var currentPage=1;
+var totalPages=1;
+var sortCol='id';
+var sortDir='asc';
+var selectedIds=new Set();
+
+/* ---------- Filters ---------- */
+function applyFilters(){
+  var q=(document.getElementById('tbl-search').value||'').toLowerCase();
+  var st=document.getElementById('tbl-status').value;
+  var colFilters={};
+  document.querySelectorAll('.col-filter').forEach(function(f){if(f.dataset.col)colFilters[f.dataset.col]=(f.value||'').toLowerCase();});
+
+  filteredData=allData.filter(function(r){
+    if(q&&!Object.values(r).join(' ').toLowerCase().includes(q))return false;
+    if(st&&r.status!==st)return false;
+    for(var col in colFilters){
+      if(colFilters[col]&&!String(r[col]).toLowerCase().includes(colFilters[col]))return false;
+    }
+    return true;
+  });
+  sortData();
+  currentPage=1;
+  render();
+}
+
+function clearFilters(){
+  document.getElementById('tbl-search').value='';
+  document.getElementById('tbl-status').value='';
+  document.querySelectorAll('.col-filter').forEach(function(f){f.value='';});
+  updateCharCount();
+  applyFilters();
+}
+
+function updateCharCount(){
+  var v=document.getElementById('tbl-search').value.length;
+  document.getElementById('char-used').textContent=v;
+  document.getElementById('char-used').style.color=v>=25?'var(--danger)':'inherit';
+}
+
+/* ---------- Sort ---------- */
+function sortBy(col){
+  if(sortCol===col){sortDir=sortDir==='asc'?'desc':'asc';}else{sortCol=col;sortDir='asc';}
+  sortData();
+  updateSortIcons();
+  render();
+}
+function sortData(){
+  filteredData.sort(function(a,b){
+    var av=a[sortCol],bv=b[sortCol];
+    if(typeof av==='number')return sortDir==='asc'?av-bv:bv-av;
+    return sortDir==='asc'?String(av).localeCompare(String(bv)):String(bv).localeCompare(String(av));
+  });
+}
+function updateSortIcons(){
+  document.querySelectorAll('.sortable').forEach(function(th){
+    var ups=th.querySelectorAll('.sort-icon svg');
+    if(ups.length<2)return;
+    ups[0].classList.toggle('active',th.dataset.col===sortCol&&sortDir==='asc');
+    ups[1].classList.toggle('active',th.dataset.col===sortCol&&sortDir==='desc');
+  });
+}
+
+/* ---------- Selection ---------- */
+function toggleSelectAll(cb){
+  var perPage=parseInt(document.getElementById('tbl-perpage').value);
+  var start=(currentPage-1)*perPage;
+  var pageRows=filteredData.slice(start,start+perPage);
+  pageRows.forEach(function(r){
+    if(cb.checked)selectedIds.add(r.id);else selectedIds.delete(r.id);
+  });
+  updateBulkBar();
+  renderRows();
+}
+function toggleRow(id,cb){
+  if(cb.checked)selectedIds.add(id);else selectedIds.delete(id);
+  updateBulkBar();
+}
+function updateBulkBar(){
+  var bar=document.getElementById('bulk-bar');
+  bar.style.display=selectedIds.size?'block':'none';
+  document.getElementById('selected-count').textContent=selectedIds.size;
+}
+function clearSelection(){selectedIds.clear();updateBulkBar();renderRows();}
+function bulkMarkCompleted(){selectedIds.forEach(function(id){var r=allData.find(function(x){return x.id===id;});if(r)r.status='Completed';});applyFilters();showToast(selectedIds.size+' records marked Completed','success');selectedIds.clear();updateBulkBar();}
+function bulkDelete(){var n=selectedIds.size;allData=allData.filter(function(r){return!selectedIds.has(r.id);});selectedIds.clear();applyFilters();showToast(n+' records deleted','success');}
+
+/* ---------- Render ---------- */
+function render(){
+  var perPage=parseInt(document.getElementById('tbl-perpage').value);
+  totalPages=Math.max(1,Math.ceil(filteredData.length/perPage));
+  if(currentPage>totalPages)currentPage=totalPages;
+  document.getElementById('tbl-total').textContent=filteredData.length;
+  document.getElementById('total-pages').textContent=totalPages;
+  var from=(currentPage-1)*perPage+1;
+  var to=Math.min(currentPage*perPage,filteredData.length);
+  document.getElementById('tbl-from').textContent=filteredData.length?from:0;
+  document.getElementById('tbl-to').textContent=to;
+  renderPageSelector();
+  renderPagination();
+  renderRows();
+  renderStatusSummary();
+}
+
+function renderStatusSummary(){
+  var counts={Completed:0,'In Progress':0,Pending:0};
+  filteredData.forEach(function(r){if(counts[r.status]!==undefined)counts[r.status]++;});
+  document.getElementById('status-summary').innerHTML=
+    '<span class="badge badge-green">'+counts.Completed+' Completed</span>'+
+    '<span class="badge badge-blue">'+counts['In Progress']+' In Progress</span>'+
+    '<span class="badge badge-yellow">'+counts.Pending+' Pending</span>';
+}
+
+function renderRows(){
+  var perPage=parseInt(document.getElementById('tbl-perpage').value);
+  var start=(currentPage-1)*perPage;
+  var page=filteredData.slice(start,start+perPage);
+  var empty=document.getElementById('tbl-empty');
+  var table=document.getElementById('main-table');
+  if(!page.length){empty.style.display='block';table.style.display='none';return;}
+  empty.style.display='none';table.style.display='';
+  var priBadge={High:'badge-red',Medium:'badge-yellow',Low:'badge-green'};
+  var stBadge={Completed:'badge-completed',Pending:'badge-pending','In Progress':'badge-inprogress'};
+  document.getElementById('tbl-body').innerHTML=page.map(function(r,i){
+    var sel=selectedIds.has(r.id);
+    return '<tr class="'+(sel?'selected':'')+'" data-testid="table-row-'+r.id+'" data-id="'+r.id+'">' +
+      '<td class="cb-col"><input type="checkbox" '+(sel?'checked':'')+' onchange="toggleRow('+r.id+',this)" data-testid="row-cb-'+r.id+'"></td>' +
+      '<td data-testid="cell-id-'+r.id+'"><span style="font-family:monospace;font-weight:700;color:var(--primary);">#'+r.id+'</span></td>' +
+      '<td data-testid="cell-name-'+r.id+'"><span style="font-weight:600;color:var(--text);">'+r.name+'</span></td>' +
+      '<td data-testid="cell-dept-'+r.id+'">'+r.department+'</td>' +
+      '<td data-testid="cell-task-'+r.id+'">'+r.task+'</td>' +
+      '<td data-testid="cell-date-'+r.id+'">'+r.dueDate+'</td>' +
+      '<td data-testid="cell-priority-'+r.id+'"><span class="badge '+priBadge[r.priority]+'">'+r.priority+'</span></td>' +
+      '<td data-testid="cell-status-'+r.id+'"><span class="badge '+stBadge[r.status]+'">'+r.status+'</span></td>' +
+      '<td><button class="btn btn-ghost btn-sm" onclick="changeStatus('+r.id+')" data-testid="action-btn-'+r.id+'">Edit</button></td>' +
+      '</tr>';
+  }).join('');
+  var all=document.getElementById('select-all-cb');
+  all.checked=page.length&&page.every(function(r){return selectedIds.has(r.id);});
+  all.indeterminate=!all.checked&&page.some(function(r){return selectedIds.has(r.id);});
+}
+
+function changeStatus(id){
+  var r=allData.find(function(x){return x.id===id;});
+  if(!r)return;
+  var opts=['Completed','In Progress','Pending'];
+  var next=opts[(opts.indexOf(r.status)+1)%3];
+  r.status=next;
+  applyFilters();
+  showToast('#'+id+' → '+next,'info',2000);
+}
+
+function renderPageSelector(){
+  var sel=document.getElementById('page-selector');
+  sel.innerHTML='';
+  for(var p=1;p<=totalPages;p++){var o=document.createElement('option');o.value=p;o.textContent=p;if(p===currentPage)o.selected=true;sel.appendChild(o);}
+}
+
+function renderPagination(){
+  var pg=document.getElementById('page-numbers');
+  var pages=[];
+  var start=Math.max(1,currentPage-2);
+  var end=Math.min(totalPages,start+4);
+  if(end-start<4)start=Math.max(1,end-4);
+  for(var i=start;i<=end;i++)pages.push(i);
+  pg.innerHTML=pages.map(function(p){return '<button class="page-btn'+(p===currentPage?' active':'')+'" onclick="goToPage('+p+')" data-testid="page-btn-'+p+'">'+p+'</button>';}).join('');
+  document.getElementById('btn-first').disabled=(currentPage===1);
+  document.getElementById('btn-prev').disabled=(currentPage===1);
+  document.getElementById('btn-next').disabled=(currentPage===totalPages);
+  document.getElementById('btn-last').disabled=(currentPage===totalPages);
+}
+
+function goToPage(p){
+  p=Math.max(1,Math.min(totalPages,p));
+  currentPage=p;
+  render();
+  document.querySelector('.table-outer').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- CSV Download ---------- */
+function downloadCSV(){
+  var cols=['id','name','department','task','dueDate','priority','status'];
+  var headers=cols.map(function(c){return c.charAt(0).toUpperCase()+c.slice(1);});
+  var rows=filteredData.map(function(r){return cols.map(function(c){return '"'+String(r[c]).replace(/"/g,'""')+'"';}).join(',');});
+  var csv=[headers.join(',')].concat(rows).join('\n');
+  var blob=new Blob([csv],{type:'text/csv'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='krn-tasks-export.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('CSV exported ('+filteredData.length+' rows)','success');
+}
+
+/* ---------- Init ---------- */
+sortData();
+render();
+</script>
+</body>
+</html>
